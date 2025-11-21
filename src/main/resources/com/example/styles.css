@@ -798,13 +798,19 @@
 
 .camera-item {
     -fx-background-color: #1f2937;
-    -fx-background-radius: 8px;
-    -fx-min-height: 180px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 2);
+    -fx-background-radius: 12px;
+    -fx-min-height: 240px;
+    -fx-pref-height: 240px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.camera-item:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 12, 0, 0, 4);
 }
 
 .camera-content {
-    -fx-padding: 12px;
+    -fx-padding: 16px;
 }
 
 .camera-badges {

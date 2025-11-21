@@ -165,13 +165,18 @@
             </VBox>
             
             <!-- Stats Grid -->
-            <GridPane styleClass="stats-grid" hgap="16" vgap="16">
+            <GridPane styleClass="stats-grid" hgap="16" vgap="16" HBox.hgrow="ALWAYS">
                 <padding>
                     <Insets top="24" bottom="0"/>
                 </padding>
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                </columnConstraints>
                 
                 <!-- Active Devices Card -->
-                <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0" maxWidth="Infinity">
                     <padding>
                         <Insets top="24" right="24" bottom="24" left="24"/>
                     </padding>
@@ -188,7 +193,7 @@
                 </VBox>
                 
                 <!-- Active Alerts Card -->
-                <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity">
                     <padding>
                         <Insets top="24" right="24" bottom="24" left="24"/>
                     </padding>
@@ -205,7 +210,7 @@
                 </VBox>
                 
                 <!-- Events Today Card -->
-                <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0" maxWidth="Infinity">
                     <padding>
                         <Insets top="24" right="24" bottom="24" left="24"/>
                     </padding>
@@ -229,7 +234,12 @@
                 </padding>
                 <Label text="Security Mode" styleClass="card-title"/>
                 
-                <GridPane styleClass="security-modes-grid" hgap="12" vgap="12">
+                <GridPane styleClass="security-modes-grid" hgap="12" vgap="12" HBox.hgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                    </columnConstraints>
                     <!-- Disarmed Mode -->
                     <Button fx:id="modeDisarmedBtn" styleClass="mode-btn, mode-btn-active" onAction="#handleModeDisarmed" maxWidth="Infinity" GridPane.columnIndex="0">
                         <graphic>
@@ -253,6 +263,7 @@
                                     <Label text="Armed Home" styleClass="mode-label"/>
                                     <Label text="Perimeter only" styleClass="mode-description"/>
                                 </VBox>
+                                <FontAwesomeIconView fx:id="modeArmedHomeCheck" glyphName="CHECK_CIRCLE" styleClass="mode-check-icon" size="20" visible="false"/>
                             </HBox>
                         </graphic>
                     </Button>
@@ -266,6 +277,7 @@
                                     <Label text="Armed Away" styleClass="mode-label"/>
                                     <Label text="Full protection" styleClass="mode-description"/>
                                 </VBox>
+                                <FontAwesomeIconView fx:id="modeArmedAwayCheck" glyphName="CHECK_CIRCLE" styleClass="mode-check-icon" size="20" visible="false"/>
                             </HBox>
                         </graphic>
                     </Button>
@@ -284,8 +296,13 @@
                 </HBox>
                 
                 <GridPane styleClass="camera-grid" hgap="16" vgap="16">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    
                     <!-- Camera 1 -->
-                    <StackPane styleClass="camera-item" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <StackPane fx:id="camera1" styleClass="camera-item" GridPane.columnIndex="0" GridPane.rowIndex="0">
                         <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
                             <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
                                 <Label text="● REC" styleClass="camera-badge-rec"/>
@@ -300,7 +317,7 @@
                     </StackPane>
                     
                     <!-- Camera 2 -->
-                    <StackPane styleClass="camera-item" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <StackPane fx:id="camera2" styleClass="camera-item" GridPane.columnIndex="1" GridPane.rowIndex="0">
                         <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
                             <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
                                 <Label text="● REC" styleClass="camera-badge-rec"/>
@@ -315,7 +332,7 @@
                     </StackPane>
                     
                     <!-- Camera 3 -->
-                    <StackPane styleClass="camera-item" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <StackPane fx:id="camera3" styleClass="camera-item" GridPane.columnIndex="0" GridPane.rowIndex="1">
                         <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
                             <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
                                 <Label text="Online" styleClass="camera-badge-online"/>
@@ -329,7 +346,7 @@
                     </StackPane>
                     
                     <!-- Camera 4 -->
-                    <StackPane styleClass="camera-item" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <StackPane fx:id="camera4" styleClass="camera-item" GridPane.columnIndex="1" GridPane.rowIndex="1">
                         <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
                             <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
                                 <Label text="● REC" styleClass="camera-badge-rec"/>

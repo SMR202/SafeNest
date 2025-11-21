@@ -5,9 +5,9 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -56,6 +56,22 @@ public class DashboardController {
     @FXML
     private Button modeArmedAwayBtn;
 
+    // Check icons for mode buttons
+    @FXML
+    private FontAwesomeIconView modeArmedHomeCheck;
+    @FXML
+    private FontAwesomeIconView modeArmedAwayCheck;
+
+    // Camera StackPanes
+    @FXML
+    private StackPane camera1;
+    @FXML
+    private StackPane camera2;
+    @FXML
+    private StackPane camera3;
+    @FXML
+    private StackPane camera4;
+
     // Alerts Container
     @FXML
     private VBox alertsContainer;
@@ -75,6 +91,37 @@ public class DashboardController {
 
         // Set initial security mode
         updateSecurityMode("disarmed");
+
+        // Load camera images
+        loadCameraImages();
+    }
+
+    private void loadCameraImages() {
+        String[] cameraUrls = {
+                "https://images.unsplash.com/photo-1710679991900-6a7f96a77f1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmcm9udCUyMGRvb3IlMjBlbnRyYW5jZXxlbnwxfHx8fDE3NjM3MDAyMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+                "https://images.unsplash.com/photo-1564200905357-42f4afd07b4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWNreWFyZCUyMGdhcmRlbiUyMHZpZXd8ZW58MXx8fHwxNzYzNzAwMjA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+                "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsaXZpbmclMjByb29tJTIwaW50ZXJpb3J8ZW58MXx8fHwxNzYzNzAwMjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+                "https://images.unsplash.com/photo-1762529484700-1a7aa5992aff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob21lJTIwc2VjdXJpdHklMjBjYW1lcmElMjB2aWV3fGVufDF8fHx8MTc2MzcwMDIwNHww&ixlib=rb-4.1.0&q=80&w=1080"
+        };
+
+        StackPane[] cameras = { camera1, camera2, camera3, camera4 };
+
+        for (int i = 0; i < cameras.length; i++) {
+            if (cameras[i] != null) {
+                try {
+                    Image image = new Image(cameraUrls[i], true); // true for background loading
+                    ImageView imageView = new ImageView(image);
+                    imageView.setPreserveRatio(true);
+                    imageView.fitWidthProperty().bind(cameras[i].widthProperty());
+                    imageView.fitHeightProperty().bind(cameras[i].heightProperty());
+
+                    // Add image as background layer
+                    cameras[i].getChildren().add(0, imageView);
+                } catch (Exception e) {
+                    System.err.println("Error loading camera image " + (i + 1) + ": " + e.getMessage());
+                }
+            }
+        }
     }
 
     private void initializeAlerts() {
@@ -227,10 +274,16 @@ public class DashboardController {
         modeArmedAwayBtn.getStyleClass().removeAll("mode-btn-active-green", "mode-btn-active-amber",
                 "mode-btn-active-red");
 
+        // Hide all check icons
+        if (modeArmedHomeCheck != null)
+            modeArmedHomeCheck.setVisible(false);
+        if (modeArmedAwayCheck != null)
+            modeArmedAwayCheck.setVisible(false);
+
         // Update security status box
         securityStatusBox.getStyleClass().removeAll("status-disarmed", "status-armed-home", "status-armed-away");
 
-        // Add active class to selected mode
+        // Add active class to selected mode and show check icon
         switch (mode) {
             case "disarmed":
                 modeDisarmedBtn.getStyleClass().addAll("mode-btn-active", "mode-btn-active-green");
@@ -239,11 +292,15 @@ public class DashboardController {
                 break;
             case "armed-home":
                 modeArmedHomeBtn.getStyleClass().addAll("mode-btn-active", "mode-btn-active-amber");
+                if (modeArmedHomeCheck != null)
+                    modeArmedHomeCheck.setVisible(true);
                 securityModeLabel.setText("Armed Home");
                 securityStatusBox.getStyleClass().add("status-armed-home");
                 break;
             case "armed-away":
                 modeArmedAwayBtn.getStyleClass().addAll("mode-btn-active", "mode-btn-active-red");
+                if (modeArmedAwayCheck != null)
+                    modeArmedAwayCheck.setVisible(true);
                 securityModeLabel.setText("Armed Away");
                 securityStatusBox.getStyleClass().add("status-armed-away");
                 break;

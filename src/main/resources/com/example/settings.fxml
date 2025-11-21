@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.SettingsController"
+      styleClass="dashboard-root">
+    
+    <!-- Sidebar Component -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <!-- Header -->
+            <VBox spacing="4">
+                <Label text="Settings" styleClass="page-title"/>
+                <Label text="Manage your account and system preferences" styleClass="page-subtitle"/>
+            </VBox>
+            
+            <!-- Account Settings Card -->
+            <VBox styleClass="settings-card">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <VBox spacing="16">
+                    <!-- Card Header -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="USER" styleClass="settings-section-icon" size="20"/>
+                        <Label text="Account Settings" styleClass="settings-section-title"/>
+                    </HBox>
+                    
+                    <!-- Form Fields -->
+                    <GridPane hgap="16" vgap="16">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        
+                        <!-- Full Name -->
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Full Name" styleClass="settings-label"/>
+                            <TextField fx:id="fullNameField" text="Sarah Johnson" styleClass="settings-text-field"/>
+                        </VBox>
+                        
+                        <!-- Email -->
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Email Address" styleClass="settings-label"/>
+                            <TextField fx:id="emailField" text="sarah.johnson@email.com" styleClass="settings-text-field"/>
+                        </VBox>
+                        
+                        <!-- Phone -->
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Phone Number" styleClass="settings-label"/>
+                            <TextField fx:id="phoneField" text="+1 (555) 123-4567" styleClass="settings-text-field"/>
+                        </VBox>
+                        
+                        <!-- Timezone -->
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Timezone" styleClass="settings-label"/>
+                            <ComboBox fx:id="timezoneCombo" styleClass="settings-combo-box" maxWidth="Infinity"/>
+                        </VBox>
+                    </GridPane>
+                    
+                    <!-- Separator -->
+                    <Separator styleClass="settings-separator"/>
+                    
+                    <!-- Save Button -->
+                    <HBox>
+                        <Button text="Save Changes" styleClass="primary-btn" onAction="#handleSaveAccount"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Notifications Card -->
+            <VBox styleClass="settings-card">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <VBox spacing="24">
+                    <!-- Card Header -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="BELL" styleClass="settings-section-icon" size="20"/>
+                        <Label text="Notifications" styleClass="settings-section-title"/>
+                    </HBox>
+                    
+                    <!-- Notification Channels -->
+                    <VBox spacing="16">
+                        <Label text="Notification Channels" styleClass="settings-subsection-title"/>
+                        
+                        <VBox spacing="16">
+                            <!-- Push Notifications -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <FontAwesomeIconView glyphName="MOBILE" styleClass="settings-option-icon" size="20"/>
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Push Notifications" styleClass="settings-option-label"/>
+                                    <Label text="Receive alerts on your mobile device" styleClass="settings-option-desc"/>
+                                </VBox>
+                                <ToggleButton fx:id="pushToggle" selected="true" styleClass="device-toggle-switch" 
+                                             minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                            </HBox>
+                            
+                            <!-- Email Notifications -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <FontAwesomeIconView glyphName="GLOBE" styleClass="settings-option-icon" size="20"/>
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Email Notifications" styleClass="settings-option-label"/>
+                                    <Label text="Get updates via email" styleClass="settings-option-desc"/>
+                                </VBox>
+                                <ToggleButton fx:id="emailToggle" selected="true" styleClass="device-toggle-switch" 
+                                             minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                            </HBox>
+                            
+                            <!-- SMS Alerts -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <FontAwesomeIconView glyphName="MOBILE" styleClass="settings-option-icon" size="20"/>
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="SMS Alerts" styleClass="settings-option-label"/>
+                                    <Label text="Receive text messages for critical alerts" styleClass="settings-option-desc"/>
+                                </VBox>
+                                <ToggleButton fx:id="smsToggle" selected="false" styleClass="device-toggle-switch" 
+                                             minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                    
+                    <!-- Separator -->
+                    <Separator styleClass="settings-separator"/>
+                    
+                    <!-- Alert Types -->
+                    <VBox spacing="16">
+                        <Label text="Alert Types" styleClass="settings-subsection-title"/>
+                        
+                        <VBox spacing="16">
+                            <!-- Motion Detection -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Motion Detection" styleClass="settings-option-label" HBox.hgrow="ALWAYS"/>
+                                <ToggleButton fx:id="motionAlertsToggle" selected="true" styleClass="device-toggle-switch" 
+                                             minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                            </HBox>
+                            
+                            <!-- Door/Window Sensors -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Door/Window Sensors" styleClass="settings-option-label" HBox.hgrow="ALWAYS"/>
+                                <ToggleButton fx:id="doorAlertsToggle" selected="true" styleClass="device-toggle-switch" 
+                                             minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                            </HBox>
+                            
+                            <!-- Camera Events -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Camera Events" styleClass="settings-option-label" HBox.hgrow="ALWAYS"/>
+                                <ToggleButton fx:id="cameraAlertsToggle" selected="false" styleClass="device-toggle-switch" 
+                                             minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Security Card -->
+            <VBox styleClass="settings-card">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <VBox spacing="16">
+                    <!-- Card Header -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="SHIELD" styleClass="settings-section-icon" size="20"/>
+                        <Label text="Security" styleClass="settings-section-title"/>
+                    </HBox>
+                    
+                    <!-- Auto-Arm System -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Auto-Arm System" styleClass="settings-option-label"/>
+                            <Label text="Automatically arm when leaving home" styleClass="settings-option-desc"/>
+                        </VBox>
+                        <ToggleButton fx:id="autoArmToggle" selected="true" styleClass="device-toggle-switch" 
+                                     minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                    </HBox>
+                    
+                    <!-- Separator -->
+                    <Separator styleClass="settings-separator"/>
+                    
+                    <!-- Change Password -->
+                    <VBox spacing="8">
+                        <Label text="Change Password" styleClass="settings-option-label"/>
+                        <GridPane hgap="16" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            
+                            <PasswordField GridPane.columnIndex="0" promptText="Current password" styleClass="settings-text-field"/>
+                            <PasswordField GridPane.columnIndex="1" promptText="New password" styleClass="settings-text-field"/>
+                        </GridPane>
+                        <HBox>
+                            <Button styleClass="secondary-btn" onAction="#handleUpdatePassword">
+                                <graphic>
+                                    <HBox spacing="8" alignment="CENTER">
+                                        <FontAwesomeIconView glyphName="LOCK" styleClass="btn-icon" size="14"/>
+                                        <Label text="Update Password" styleClass="btn-label"/>
+                                    </HBox>
+                                </graphic>
+                            </Button>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Separator -->
+                    <Separator styleClass="settings-separator"/>
+                    
+                    <!-- Two-Factor Authentication -->
+                    <VBox spacing="8">
+                        <Label text="Two-Factor Authentication" styleClass="settings-option-label"/>
+                        <Label text="Add an extra layer of security to your account" styleClass="settings-option-desc"/>
+                        <HBox>
+                            <Button text="Enable 2FA" styleClass="secondary-btn" onAction="#handleEnable2FA"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Preferences Card -->
+            <VBox styleClass="settings-card">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <VBox spacing="16">
+                    <!-- Card Header -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="COG" styleClass="settings-section-icon" size="20"/>
+                        <Label text="Preferences" styleClass="settings-section-title"/>
+                    </HBox>
+                    
+                    <!-- Dark Mode -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="MOON_ALT" styleClass="settings-option-icon" size="20"/>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Dark Mode" styleClass="settings-option-label"/>
+                            <Label text="Use dark theme" styleClass="settings-option-desc"/>
+                        </VBox>
+                        <ToggleButton fx:id="darkModeToggle" selected="false" styleClass="device-toggle-switch" 
+                                     minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                    </HBox>
+                    
+                    <!-- Sound Effects -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="BELL" styleClass="settings-option-icon" size="20"/>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Sound Effects" styleClass="settings-option-label"/>
+                            <Label text="Play sounds for alerts and actions" styleClass="settings-option-desc"/>
+                        </VBox>
+                        <ToggleButton fx:id="soundEffectsToggle" selected="true" styleClass="device-toggle-switch" 
+                                     minWidth="44" prefWidth="44" maxWidth="44" minHeight="24" prefHeight="24" maxHeight="24"/>
+                    </HBox>
+                    
+                    <!-- Separator -->
+                    <Separator styleClass="settings-separator"/>
+                    
+                    <!-- Language -->
+                    <VBox spacing="8">
+                        <Label text="Language" styleClass="settings-label"/>
+                        <ComboBox fx:id="languageCombo" styleClass="settings-combo-box" maxWidth="Infinity"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+            
+            <!-- System Information Card -->
+            <VBox styleClass="settings-card">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <VBox spacing="12">
+                    <!-- Card Header -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="WIFI" styleClass="settings-section-icon" size="20"/>
+                        <Label text="System Information" styleClass="settings-section-title"/>
+                    </HBox>
+                    
+                    <!-- System Info Items -->
+                    <VBox spacing="12">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="App Version" styleClass="settings-info-label" HBox.hgrow="ALWAYS"/>
+                            <Label text="2.4.1" styleClass="settings-info-value"/>
+                        </HBox>
+                        
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="Hub Firmware" styleClass="settings-info-label" HBox.hgrow="ALWAYS"/>
+                            <Label text="1.8.3" styleClass="settings-info-value"/>
+                        </HBox>
+                        
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="Connection Status" styleClass="settings-info-label" HBox.hgrow="ALWAYS"/>
+                            <Label text="Connected" styleClass="settings-info-value-success"/>
+                        </HBox>
+                        
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="Storage Used" styleClass="settings-info-label" HBox.hgrow="ALWAYS"/>
+                            <Label text="24.5 GB / 100 GB" styleClass="settings-info-value"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

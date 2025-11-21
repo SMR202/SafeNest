@@ -153,7 +153,7 @@ public class SidebarController {
 
     @FXML
     private void handleSettings() {
-        System.out.println("Settings clicked");
+        navigateToPage("settings", "settings.fxml");
     }
 
     @FXML

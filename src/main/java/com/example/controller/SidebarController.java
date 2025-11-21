@@ -138,12 +138,12 @@ public class SidebarController {
 
     @FXML
     private void handleSchedules() {
-        System.out.println("Schedules clicked");
+        navigateToPage("schedules", "schedules.fxml");
     }
 
     @FXML
     private void handleHistory() {
-        System.out.println("History clicked");
+        navigateToPage("history", "history.fxml");
     }
 
     @FXML

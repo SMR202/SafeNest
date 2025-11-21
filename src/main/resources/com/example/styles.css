@@ -2249,3 +2249,67 @@
     -fx-background-color: #fef2f2;
     -fx-text-fill: #b91c1c;
 }
+
+/* Custom Title Bar Styles */
+.custom-title-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 1px 0;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+}
+
+.title-bar-icon-box {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 6px;
+    -fx-min-width: 32px;
+    -fx-pref-width: 32px;
+    -fx-max-width: 32px;
+    -fx-min-height: 32px;
+    -fx-pref-height: 32px;
+    -fx-max-height: 32px;
+}
+
+.title-bar-icon {
+    -fx-fill: white;
+}
+
+.title-bar-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.title-bar-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-min-width: 46px;
+    -fx-pref-width: 46px;
+    -fx-max-width: 46px;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+    -fx-cursor: hand;
+}
+
+.title-bar-btn-icon {
+    -fx-fill: #6b7280;
+}
+
+.title-bar-minimize:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.title-bar-maximize:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.title-bar-close:hover {
+    -fx-background-color: #dc2626;
+}
+
+.title-bar-close:hover .title-bar-btn-icon {
+    -fx-fill: white;
+}

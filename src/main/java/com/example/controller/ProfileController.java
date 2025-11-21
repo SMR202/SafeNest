@@ -42,17 +42,17 @@ public class ProfileController {
 
     private void populateRecentActivity() {
         String[][] activities = {
-            {"Armed Away", "2 hours ago", "Mobile App"},
-            {"Disarmed System", "8 hours ago", "Keypad"},
-            {"Added Device", "1 day ago", "Web Dashboard"},
-            {"Updated Settings", "3 days ago", "Mobile App"},
-            {"Armed Home", "4 days ago", "Schedule"}
+                { "Armed Away", "2 hours ago", "Mobile App" },
+                { "Disarmed System", "8 hours ago", "Keypad" },
+                { "Added Device", "1 day ago", "Web Dashboard" },
+                { "Updated Settings", "3 days ago", "Mobile App" },
+                { "Armed Home", "4 days ago", "Schedule" }
         };
 
         for (int i = 0; i < activities.length; i++) {
             VBox activityItem = createActivityItem(activities[i][0], activities[i][1], activities[i][2]);
             activityContainer.getChildren().add(activityItem);
-            
+
             // Add separator between items (except last)
             if (i < activities.length - 1) {
                 Separator separator = new Separator();

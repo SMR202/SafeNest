@@ -2,12 +2,16 @@ package com.example.controller;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.stage.Stage;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -195,6 +199,7 @@ public class DashboardController {
     private void handleDevices() {
         setActiveNavButton(devicesBtn);
         System.out.println("Navigate to Devices");
+        navigateTo("/com/example/devices.fxml", "SafeNest - Devices");
     }
 
     @FXML
@@ -321,6 +326,22 @@ public class DashboardController {
         // Add active class to the selected button
         if (activeButton != null && !activeButton.getStyleClass().contains("nav-btn-active")) {
             activeButton.getStyleClass().add("nav-btn-active");
+        }
+    }
+
+    private void navigateTo(String fxmlPath, String title) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, 1400, 800);
+            scene.getStylesheets().add(getClass().getResource("/com/example/styles.css").toExternalForm());
+
+            Stage stage = (Stage) dashboardBtn.getScene().getWindow();
+            stage.setScene(scene);
+            stage.setTitle(title);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

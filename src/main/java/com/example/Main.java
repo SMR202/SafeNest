@@ -12,12 +12,12 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        // Debug mode - Load dashboard directly
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/dashboard.fxml"));
+        // Debug mode - Load devices page directly
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/devices.fxml"));
         Parent root = loader.load();
         Scene scene = new Scene(root, 1400, 800);
         scene.getStylesheets().add(getClass().getResource("/com/example/styles.css").toExternalForm());
-        primaryStage.setTitle("SafeNest - Dashboard");
+        primaryStage.setTitle("SafeNest - Devices");
         primaryStage.setScene(scene);
         primaryStage.setMinWidth(1200);
         primaryStage.setMinHeight(700);

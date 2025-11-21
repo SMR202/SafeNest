@@ -1,0 +1,189 @@
+package com.example.controller;
+
+import com.example.util.SecurityModeManager;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
+
+public class SidebarController {
+
+    // User Profile
+    @FXML
+    private Button userProfileBtn;
+    @FXML
+    private Label userNameLabel;
+    @FXML
+    private Label userRoleLabel;
+
+    // Security Status
+    @FXML
+    private HBox securityStatusBox;
+    @FXML
+    private Label securityModeLabel;
+
+    // Navigation Buttons
+    @FXML
+    private Button dashboardBtn;
+    @FXML
+    private Button devicesBtn;
+    @FXML
+    private Button alertsBtn;
+    @FXML
+    private Button schedulesBtn;
+    @FXML
+    private Button historyBtn;
+    @FXML
+    private Button addDeviceBtn;
+    @FXML
+    private Button settingsBtn;
+    @FXML
+    private Button logoutBtn;
+
+    private String currentPage = "dashboard";
+    private String securityMode = "disarmed";
+
+    @FXML
+    public void initialize() {
+        updateActiveNavButton();
+        // Load current security mode from manager
+        String currentMode = SecurityModeManager.getInstance().getCurrentMode();
+        setSecurityMode(currentMode);
+    }
+
+    public void setActivePage(String page) {
+        this.currentPage = page;
+        updateActiveNavButton();
+    }
+
+    private void updateActiveNavButton() {
+        // Remove active class from all nav buttons
+        dashboardBtn.getStyleClass().remove("nav-btn-active");
+        devicesBtn.getStyleClass().remove("nav-btn-active");
+        alertsBtn.getStyleClass().remove("nav-btn-active");
+        schedulesBtn.getStyleClass().remove("nav-btn-active");
+        historyBtn.getStyleClass().remove("nav-btn-active");
+
+        // Add active class to current page button
+        switch (currentPage) {
+            case "dashboard":
+                dashboardBtn.getStyleClass().add("nav-btn-active");
+                break;
+            case "devices":
+                devicesBtn.getStyleClass().add("nav-btn-active");
+                break;
+            case "alerts":
+                alertsBtn.getStyleClass().add("nav-btn-active");
+                break;
+            case "schedules":
+                schedulesBtn.getStyleClass().add("nav-btn-active");
+                break;
+            case "history":
+                historyBtn.getStyleClass().add("nav-btn-active");
+                break;
+        }
+    }
+
+    public void setSecurityMode(String mode) {
+        this.securityMode = mode;
+        SecurityModeManager.getInstance().setCurrentMode(mode);
+        updateSecurityStatus();
+    }
+
+    private void updateSecurityStatus() {
+        // Remove all status classes
+        securityStatusBox.getStyleClass().removeAll("status-disarmed", "status-armed-home", "status-armed-away");
+
+        // Add current status class
+        switch (securityMode) {
+            case "home":
+                securityStatusBox.getStyleClass().add("status-armed-home");
+                securityModeLabel.setText("Armed (Home)");
+                break;
+            case "away":
+                securityStatusBox.getStyleClass().add("status-armed-away");
+                securityModeLabel.setText("Armed (Away)");
+                break;
+            case "disarmed":
+            default:
+                securityStatusBox.getStyleClass().add("status-disarmed");
+                securityModeLabel.setText("Disarmed");
+                break;
+        }
+    }
+
+    @FXML
+    private void handleProfileClick() {
+        System.out.println("Profile clicked");
+    }
+
+    @FXML
+    private void handleDashboard() {
+        navigateToPage("dashboard", "dashboard.fxml");
+    }
+
+    @FXML
+    private void handleDevices() {
+        navigateToPage("devices", "devices.fxml");
+    }
+
+    @FXML
+    private void handleAlerts() {
+        System.out.println("Alerts clicked");
+    }
+
+    @FXML
+    private void handleSchedules() {
+        System.out.println("Schedules clicked");
+    }
+
+    @FXML
+    private void handleHistory() {
+        System.out.println("History clicked");
+    }
+
+    @FXML
+    private void handleAddDevice() {
+        System.out.println("Add Device clicked");
+    }
+
+    @FXML
+    private void handleSettings() {
+        System.out.println("Settings clicked");
+    }
+
+    @FXML
+    private void handleLogout() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/login.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = (Stage) logoutBtn.getScene().getWindow();
+            Scene scene = new Scene(root, 1400, 900);
+            scene.getStylesheets().add(getClass().getResource("/com/example/styles.css").toExternalForm());
+            stage.setScene(scene);
+            stage.setTitle("SafeNest - Login");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void navigateToPage(String pageName, String fxmlFile) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/" + fxmlFile));
+            Parent root = loader.load();
+
+            Stage stage = (Stage) dashboardBtn.getScene().getWindow();
+            Scene scene = new Scene(root, 1400, 900);
+            scene.getStylesheets().add(getClass().getResource("/com/example/styles.css").toExternalForm());
+            stage.setScene(scene);
+            stage.setTitle("SafeNest - " + pageName.substring(0, 1).toUpperCase() + pageName.substring(1));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

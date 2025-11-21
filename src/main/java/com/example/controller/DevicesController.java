@@ -1,6 +1,7 @@
 package com.example.controller;
 
 import com.example.model.Device;
+import com.example.util.SecurityModeManager;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,30 +19,9 @@ import java.util.stream.Collectors;
 
 public class DevicesController {
 
+    // Sidebar Component
     @FXML
-    private Button userProfileBtn;
-    @FXML
-    private HBox securityStatusBox;
-    @FXML
-    private Label securityModeLabel;
-
-    // Navigation
-    @FXML
-    private Button dashboardBtn;
-    @FXML
-    private Button devicesBtn;
-    @FXML
-    private Button alertsBtn;
-    @FXML
-    private Button schedulesBtn;
-    @FXML
-    private Button historyBtn;
-    @FXML
-    private Button addDeviceBtn;
-    @FXML
-    private Button settingsBtn;
-    @FXML
-    private Button logoutBtn;
+    private SidebarController sidebarController;
 
     // Tabs
     @FXML
@@ -65,6 +45,15 @@ public class DevicesController {
     @FXML
     public void initialize() {
         System.out.println("Devices screen initialized");
+
+        // Initialize sidebar
+        if (sidebarController != null) {
+            sidebarController.setActivePage("devices");
+            // Load current security mode from manager
+            String currentMode = SecurityModeManager.getInstance().getCurrentMode();
+            sidebarController.setSecurityMode(currentMode);
+        }
+
         initializeDevices();
         populateDevices();
     }
@@ -364,7 +353,7 @@ public class DevicesController {
             Scene scene = new Scene(root, 1400, 800);
             scene.getStylesheets().add(getClass().getResource("/com/example/styles.css").toExternalForm());
 
-            Stage stage = (Stage) devicesBtn.getScene().getWindow();
+            Stage stage = (Stage) devicesGrid.getScene().getWindow();
             stage.setScene(scene);
             stage.setTitle(title);
         } catch (Exception e) {

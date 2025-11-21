@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.AlertsController"
+      styleClass="dashboard-root">
+    
+    <!-- Sidebar Component -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Alerts" styleClass="page-title"/>
+                    <Label text="Monitor and manage security alerts" styleClass="page-subtitle"/>
+                </VBox>
+                <Button styleClass="secondary-btn">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER">
+                            <FontAwesomeIconView glyphName="FILTER" styleClass="btn-icon" size="16"/>
+                            <Label text="Filter" styleClass="btn-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+            </HBox>
+            
+            <!-- Stats Grid -->
+            <GridPane styleClass="stats-grid" hgap="16" vgap="16" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="24" bottom="24"/>
+                </padding>
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                </columnConstraints>
+                
+                <!-- Total Alerts -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="0" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Total Alerts" styleClass="stat-label"/>
+                            <Label fx:id="totalAlertsLabel" text="3" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-blue">
+                            <FontAwesomeIconView glyphName="BELL" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- High Priority -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="1" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="High Priority" styleClass="stat-label"/>
+                            <Label fx:id="highPriorityLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-red">
+                            <FontAwesomeIconView glyphName="WARNING" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Medium Priority -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="2" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Medium Priority" styleClass="stat-label"/>
+                            <Label fx:id="mediumPriorityLabel" text="1" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-amber">
+                            <FontAwesomeIconView glyphName="WARNING" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Low Priority -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="3" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Low Priority" styleClass="stat-label"/>
+                            <Label fx:id="lowPriorityLabel" text="2" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-blue">
+                            <FontAwesomeIconView glyphName="WARNING" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+            </GridPane>
+            
+            <!-- Search -->
+            <HBox styleClass="search-box" alignment="CENTER_LEFT" spacing="12">
+                <padding>
+                    <Insets top="12" right="16" bottom="12" left="16"/>
+                </padding>
+                <FontAwesomeIconView glyphName="SEARCH" styleClass="search-icon" size="16"/>
+                <TextField fx:id="searchField" promptText="Search alerts..." styleClass="search-input" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            
+            <!-- Tabs -->
+            <VBox alignment="TOP_LEFT" maxWidth="600">
+                <padding>
+                    <Insets top="24" bottom="0"/>
+                </padding>
+                <HBox styleClass="devices-tabs" spacing="0">
+                    <Button fx:id="tabAll" styleClass="tab-btn, tab-btn-active" onAction="#handleTabAll" text="All Alerts"/>
+                    <Button fx:id="tabHigh" styleClass="tab-btn" onAction="#handleTabHigh" text="High Priority"/>
+                    <Button fx:id="tabMedium" styleClass="tab-btn" onAction="#handleTabMedium" text="Medium Priority"/>
+                    <Button fx:id="tabLow" styleClass="tab-btn" onAction="#handleTabLow" text="Low Priority"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Alerts List -->
+            <VBox fx:id="alertsContainer" styleClass="alerts-container" spacing="12">
+                <padding>
+                    <Insets top="24"/>
+                </padding>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

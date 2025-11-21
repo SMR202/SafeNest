@@ -133,7 +133,7 @@ public class SidebarController {
 
     @FXML
     private void handleAlerts() {
-        System.out.println("Alerts clicked");
+        navigateToPage("alerts", "alerts.fxml");
     }
 
     @FXML

@@ -118,7 +118,7 @@ public class SidebarController {
 
     @FXML
     private void handleProfileClick() {
-        System.out.println("Profile clicked");
+        navigateToPage("dashboard", "profile.fxml");
     }
 
     @FXML

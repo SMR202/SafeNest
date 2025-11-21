@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.LoginController"
+      prefHeight="800" prefWidth="1400" styleClass="root">
+    
+    <!-- Left Side - Branding -->
+    <VBox styleClass="left-panel" HBox.hgrow="ALWAYS" prefWidth="700">
+        <padding>
+            <Insets top="60" right="60" bottom="60" left="60"/>
+        </padding>
+        
+        <VBox spacing="0" VBox.vgrow="NEVER">
+            <!-- Logo and Brand -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <StackPane styleClass="shield-icon">
+                    <FontAwesomeIconView glyphName="SHIELD" styleClass="icon-fa" size="36"/>
+                </StackPane>
+                <Label text="SafeNest" styleClass="brand-title"/>
+            </HBox>
+            
+            <!-- Hero Text -->
+            <VBox spacing="20" VBox.vgrow="NEVER">
+                <padding>
+                    <Insets top="60" bottom="30"/>
+                </padding>
+                <Label text="Complete Home Security at Your Fingertips" 
+                       styleClass="hero-title" wrapText="true" maxWidth="600"/>
+                <Label text="Monitor your home, manage devices, and stay protected with our comprehensive security platform." 
+                       styleClass="hero-subtitle" wrapText="true" maxWidth="550"/>
+            </VBox>
+        </VBox>
+        
+        <!-- Feature Cards -->
+        <VBox spacing="30" VBox.vgrow="ALWAYS">
+            <padding>
+            <Insets top="200"/>
+            </padding>
+            
+            <!-- Feature 1 -->
+            <HBox spacing="20" alignment="TOP_LEFT">
+            <StackPane styleClass="feature-icon-box">
+                <FontAwesomeIconView glyphName="SHIELD" styleClass="feature-icon-fa" size="24"/>
+            </StackPane>
+            <VBox spacing="5">
+                <Label text="24/7 Monitoring" styleClass="feature-title"/>
+                <Label text="Real-time alerts and notifications" styleClass="feature-subtitle"/>
+            </VBox>
+            </HBox>
+            
+            <!-- Feature 2 -->
+            <HBox spacing="20" alignment="TOP_LEFT">
+            <StackPane styleClass="feature-icon-box">
+                <FontAwesomeIconView glyphName="COG" styleClass="feature-icon-fa" size="24"/>
+            </StackPane>
+            <VBox spacing="5">
+                <Label text="Smart Automation" styleClass="feature-title"/>
+                <Label text="Intelligent schedules and routines" styleClass="feature-subtitle"/>
+            </VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+    
+    <!-- Right Side - Login Form -->
+    <VBox styleClass="right-panel" HBox.hgrow="ALWAYS" prefWidth="700" alignment="CENTER">
+        <padding>
+            <Insets top="60" right="60" bottom="60" left="60"/>
+        </padding>
+        
+        <VBox spacing="0" maxWidth="450" alignment="CENTER">
+            <!-- Header -->
+            <VBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Welcome back" styleClass="form-title"/>
+                <Label text="Sign in to your account to continue" styleClass="form-subtitle"/>
+            </VBox>
+            
+            <!-- Form -->
+            <VBox spacing="25" styleClass="form-container">
+                <padding>
+                    <Insets top="40"/>
+                </padding>
+                
+                <!-- Email Field -->
+                <VBox spacing="8">
+                    <Label text="Email address" styleClass="field-label"/>
+                    <StackPane styleClass="input-wrapper">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <padding>
+                                <Insets left="15" right="15"/>
+                            </padding>
+                            <FontAwesomeIconView glyphName="ENVELOPE" styleClass="input-icon-fa" size="18"/>
+                            <TextField fx:id="emailField" 
+                                     promptText="sameeranjad202@gmail.com" 
+                                     styleClass="custom-textfield"
+                                     HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </StackPane>
+                </VBox>
+                
+                <!-- Password Field -->
+                <VBox spacing="8">
+                    <Label text="Password" styleClass="field-label"/>
+                    <StackPane styleClass="input-wrapper">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <padding>
+                                <Insets left="15" right="15"/>
+                            </padding>
+                            <FontAwesomeIconView glyphName="LOCK" styleClass="input-icon-fa" size="18"/>
+                            <PasswordField fx:id="passwordField" 
+                                         promptText="••••••••••••" 
+                                         styleClass="custom-textfield"
+                                         HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="togglePasswordBtn" 
+                                  styleClass="toggle-password-btn"
+                                  onAction="#togglePasswordVisibility">
+                                <graphic>
+                                    <FontAwesomeIconView glyphName="EYE" styleClass="toggle-icon-fa" size="18"/>
+                                </graphic>
+                            </Button>
+                        </HBox>
+                    </StackPane>
+                </VBox>
+                
+                <!-- Remember Me & Forgot Password -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <CheckBox fx:id="rememberMeCheckbox" 
+                            text="Remember me" 
+                            styleClass="remember-checkbox"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Hyperlink text="Forgot password?" 
+                             styleClass="forgot-link"
+                             onAction="#handleForgotPassword"/>
+                </HBox>
+                
+                <!-- Sign In Button -->
+                <Button text="Sign In" 
+                       styleClass="sign-in-btn"
+                       onAction="#handleSignIn"
+                       maxWidth="Infinity"/>
+                
+                <!-- Sign Up Link -->
+                <HBox spacing="5" alignment="CENTER">
+                    <padding>
+                        <Insets top="15"/>
+                    </padding>
+                    <Label text="Don't have an account?" styleClass="signup-text"/>
+                    <Hyperlink text="Sign up" 
+                             styleClass="signup-link"
+                             onAction="#handleSignUp"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </VBox>
+</HBox>

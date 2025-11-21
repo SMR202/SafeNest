@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.DashboardController"
+      styleClass="dashboard-root">
+    
+    <!-- Sidebar -->
+    <VBox styleClass="sidebar" prefWidth="288">
+        <!-- Logo -->
+        <HBox styleClass="sidebar-header" alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            <StackPane styleClass="logo-container">
+                <FontAwesomeIconView glyphName="SHIELD" styleClass="logo-icon" size="30"/>
+            </StackPane>
+            <Label text="SafeNest" styleClass="logo-text"/>
+        </HBox>
+        
+        <!-- User Profile -->
+        <VBox styleClass="user-profile-section">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+            <Button fx:id="userProfileBtn" styleClass="user-profile-btn" onAction="#handleProfileClick" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <StackPane styleClass="user-avatar">
+                            <Label text="SJ" styleClass="avatar-text"/>
+                        </StackPane>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="userNameLabel" text="Sameer Amjad" styleClass="user-name"/>
+                            <Label fx:id="userRoleLabel" text="Administrator" styleClass="user-role"/>
+                        </VBox>
+                        <FontAwesomeIconView glyphName="CHEVRON_DOWN" styleClass="chevron-icon" size="14"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+        
+        <!-- Security Status -->
+        <VBox styleClass="security-status-section">
+            <padding>
+                <Insets top="0" right="16" bottom="0" left="16"/>
+            </padding>
+            <HBox fx:id="securityStatusBox" styleClass="security-status-box, status-disarmed" spacing="12" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="12" right="12" bottom="12" left="12"/>
+                </padding>
+                <FontAwesomeIconView glyphName="SHIELD" styleClass="status-icon" size="20"/>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="System Status" styleClass="status-label"/>
+                    <Label fx:id="securityModeLabel" text="Disarmed" styleClass="status-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+        
+        <!-- Navigation Menu -->
+        <VBox styleClass="nav-menu" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="16" right="16" bottom="0" left="16"/>
+            </padding>
+            
+            <Button fx:id="dashboardBtn" styleClass="nav-btn, nav-btn-active" onAction="#handleDashboard" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="DASHBOARD" styleClass="nav-icon" size="20"/>
+                        <Label text="Dashboard" styleClass="nav-label" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            
+            <Button fx:id="devicesBtn" styleClass="nav-btn" onAction="#handleDevices" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="MICROCHIP" styleClass="nav-icon" size="20"/>
+                        <Label text="Devices" styleClass="nav-label" HBox.hgrow="ALWAYS"/>
+                        <Label text="12" styleClass="nav-badge"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            
+            <Button fx:id="alertsBtn" styleClass="nav-btn" onAction="#handleAlerts" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="BELL" styleClass="nav-icon" size="20"/>
+                        <Label text="Alerts" styleClass="nav-label" HBox.hgrow="ALWAYS"/>
+                        <Label text="3" styleClass="nav-badge"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            
+            <Button fx:id="schedulesBtn" styleClass="nav-btn" onAction="#handleSchedules" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="CALENDAR" styleClass="nav-icon" size="20"/>
+                        <Label text="Schedules" styleClass="nav-label" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            
+            <Button fx:id="historyBtn" styleClass="nav-btn" onAction="#handleHistory" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="HISTORY" styleClass="nav-icon" size="20"/>
+                        <Label text="History" styleClass="nav-label" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            
+            <Button fx:id="addDeviceBtn" styleClass="nav-btn, add-device-btn" onAction="#handleAddDevice" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="PLUS" styleClass="nav-icon" size="20"/>
+                        <Label text="Add Device" styleClass="nav-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+        
+        <!-- Bottom Actions -->
+        <VBox styleClass="bottom-actions">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+            
+            <Button fx:id="settingsBtn" styleClass="nav-btn" onAction="#handleSettings" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="COG" styleClass="nav-icon" size="20"/>
+                        <Label text="Settings" styleClass="nav-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            
+            <Button fx:id="logoutBtn" styleClass="nav-btn, logout-btn" onAction="#handleLogout" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <FontAwesomeIconView glyphName="SIGN_OUT" styleClass="nav-icon" size="20"/>
+                        <Label text="Logout" styleClass="nav-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+    </VBox>
+    
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <!-- Header -->
+            <VBox spacing="4" styleClass="content-header">
+                <Label text="Dashboard" styleClass="page-title"/>
+                <Label text="Welcome back! Here's what's happening with your home security." styleClass="page-subtitle"/>
+            </VBox>
+            
+            <!-- Stats Grid -->
+            <GridPane styleClass="stats-grid" hgap="16" vgap="16">
+                <padding>
+                    <Insets top="24" bottom="0"/>
+                </padding>
+                
+                <!-- Active Devices Card -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <HBox alignment="TOP_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Active Devices" styleClass="stat-label"/>
+                            <Label text="12" styleClass="stat-value"/>
+                            <Label text="All operational" styleClass="stat-subtext"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-green">
+                            <FontAwesomeIconView glyphName="CHECK_CIRCLE" styleClass="stat-icon-fa" size="24"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Active Alerts Card -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <HBox alignment="TOP_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Active Alerts" styleClass="stat-label"/>
+                            <Label text="3" styleClass="stat-value"/>
+                            <Label text="2 need attention" styleClass="stat-subtext"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-amber">
+                            <FontAwesomeIconView glyphName="WARNING" styleClass="stat-icon-fa" size="24"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Events Today Card -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <HBox alignment="TOP_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Events Today" styleClass="stat-label"/>
+                            <Label text="47" styleClass="stat-value"/>
+                            <Label text="+12 from yesterday" styleClass="stat-subtext"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-blue">
+                            <FontAwesomeIconView glyphName="LINE_CHART" styleClass="stat-icon-fa" size="24"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+            </GridPane>
+            
+            <!-- Security Mode Card -->
+            <VBox styleClass="card" spacing="16">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <Label text="Security Mode" styleClass="card-title"/>
+                
+                <GridPane styleClass="security-modes-grid" hgap="12" vgap="12">
+                    <!-- Disarmed Mode -->
+                    <Button fx:id="modeDisarmedBtn" styleClass="mode-btn, mode-btn-active" onAction="#handleModeDisarmed" maxWidth="Infinity" GridPane.columnIndex="0">
+                        <graphic>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <FontAwesomeIconView glyphName="SHIELD" styleClass="mode-icon" size="20"/>
+                                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <Label text="Disarmed" styleClass="mode-label"/>
+                                    <Label text="All sensors disabled" styleClass="mode-description"/>
+                                </VBox>
+                                <FontAwesomeIconView glyphName="CHECK_CIRCLE" styleClass="mode-check-icon" size="20"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    
+                    <!-- Armed Home Mode -->
+                    <Button fx:id="modeArmedHomeBtn" styleClass="mode-btn" onAction="#handleModeArmedHome" maxWidth="Infinity" GridPane.columnIndex="1">
+                        <graphic>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <FontAwesomeIconView glyphName="HOME" styleClass="mode-icon" size="20"/>
+                                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <Label text="Armed Home" styleClass="mode-label"/>
+                                    <Label text="Perimeter only" styleClass="mode-description"/>
+                                </VBox>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    
+                    <!-- Armed Away Mode -->
+                    <Button fx:id="modeArmedAwayBtn" styleClass="mode-btn" onAction="#handleModeArmedAway" maxWidth="Infinity" GridPane.columnIndex="2">
+                        <graphic>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <FontAwesomeIconView glyphName="SHIELD" styleClass="mode-icon" size="20"/>
+                                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <Label text="Armed Away" styleClass="mode-label"/>
+                                    <Label text="Full protection" styleClass="mode-description"/>
+                                </VBox>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                </GridPane>
+            </VBox>
+            
+            <!-- Live Cameras Card -->
+            <VBox styleClass="card" spacing="16">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <FontAwesomeIconView glyphName="VIDEO_CAMERA" styleClass="card-icon" size="20"/>
+                    <Label text="Live Cameras" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                    <Label text="4 Active" styleClass="camera-badge"/>
+                </HBox>
+                
+                <GridPane styleClass="camera-grid" hgap="16" vgap="16">
+                    <!-- Camera 1 -->
+                    <StackPane styleClass="camera-item" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
+                            <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
+                                <Label text="● REC" styleClass="camera-badge-rec"/>
+                                <Label text="Online" styleClass="camera-badge-online"/>
+                            </HBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <VBox spacing="2" styleClass="camera-info">
+                                <Label text="Front Door" styleClass="camera-name"/>
+                                <Label text="Entrance" styleClass="camera-location"/>
+                            </VBox>
+                        </VBox>
+                    </StackPane>
+                    
+                    <!-- Camera 2 -->
+                    <StackPane styleClass="camera-item" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
+                            <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
+                                <Label text="● REC" styleClass="camera-badge-rec"/>
+                                <Label text="Online" styleClass="camera-badge-online"/>
+                            </HBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <VBox spacing="2" styleClass="camera-info">
+                                <Label text="Backyard" styleClass="camera-name"/>
+                                <Label text="Garden" styleClass="camera-location"/>
+                            </VBox>
+                        </VBox>
+                    </StackPane>
+                    
+                    <!-- Camera 3 -->
+                    <StackPane styleClass="camera-item" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
+                            <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
+                                <Label text="Online" styleClass="camera-badge-online"/>
+                            </HBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <VBox spacing="2" styleClass="camera-info">
+                                <Label text="Living Room" styleClass="camera-name"/>
+                                <Label text="Interior" styleClass="camera-location"/>
+                            </VBox>
+                        </VBox>
+                    </StackPane>
+                    
+                    <!-- Camera 4 -->
+                    <StackPane styleClass="camera-item" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <VBox alignment="BOTTOM_LEFT" spacing="0" styleClass="camera-content">
+                            <HBox styleClass="camera-badges" spacing="8" alignment="TOP_LEFT">
+                                <Label text="● REC" styleClass="camera-badge-rec"/>
+                                <Label text="Online" styleClass="camera-badge-online"/>
+                            </HBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <VBox spacing="2" styleClass="camera-info">
+                                <Label text="Driveway" styleClass="camera-name"/>
+                                <Label text="Exterior" styleClass="camera-location"/>
+                            </VBox>
+                        </VBox>
+                    </StackPane>
+                </GridPane>
+            </VBox>
+            
+            <!-- Recent Alerts Card -->
+            <VBox styleClass="card" spacing="16">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Recent Alerts" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                    <Button text="View All" styleClass="view-all-btn" onAction="#handleViewAllAlerts"/>
+                </HBox>
+                
+                <VBox spacing="12" fx:id="alertsContainer">
+                    <!-- Alert items will be added programmatically -->
+                </VBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

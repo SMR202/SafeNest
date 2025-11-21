@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="com.example.controller.SplashController"
+           prefHeight="600" prefWidth="800" styleClass="splash-root">
+    
+    <!-- Background Gradient -->
+    <VBox alignment="CENTER" spacing="30" styleClass="splash-container">
+        
+        <!-- Logo Container with Animation -->
+        <StackPane fx:id="logoContainer" styleClass="logo-container" opacity="0">
+            <FontAwesomeIconView fx:id="shieldIcon" glyphName="SHIELD" styleClass="splash-shield-icon" size="120"/>
+        </StackPane>
+        
+        <!-- Brand Name with Animation -->
+        <VBox alignment="CENTER" spacing="10" fx:id="brandContainer" opacity="0">
+            <Label text="SafeNest" styleClass="splash-brand-title"/>
+            <Label text="Home Security at Your Fingertips" styleClass="splash-subtitle"/>
+        </VBox>
+        
+        <!-- Loading Indicator -->
+        <ProgressIndicator fx:id="loadingIndicator" styleClass="splash-progress" opacity="0"/>
+        
+    </VBox>
+    
+</StackPane>

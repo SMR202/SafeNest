@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.AddDeviceController"
+      styleClass="dashboard-root">
+    
+    <!-- Sidebar Component -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <!-- Back Button and Header -->
+            <VBox spacing="16">
+                <Button styleClass="back-btn" onAction="#handleBack">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <FontAwesomeIconView glyphName="ARROW_LEFT" styleClass="back-icon" size="14"/>
+                            <Label text="Back to Devices" styleClass="back-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+                <VBox spacing="4">
+                    <Label text="Add New Device" styleClass="page-title"/>
+                    <Label text="Set up a new security device" styleClass="page-subtitle"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Progress Steps Card -->
+            <VBox styleClass="progress-steps-card">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <HBox fx:id="progressStepsBox" spacing="0" alignment="CENTER"/>
+            </VBox>
+            
+            <!-- Step Content Container -->
+            <VBox fx:id="stepContentContainer" spacing="16">
+                <padding>
+                    <Insets top="24"/>
+                </padding>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

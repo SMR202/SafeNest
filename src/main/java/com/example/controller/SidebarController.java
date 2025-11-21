@@ -148,7 +148,7 @@ public class SidebarController {
 
     @FXML
     private void handleAddDevice() {
-        System.out.println("Add Device clicked");
+        navigateToPage("devices", "adddevice.fxml");
     }
 
     @FXML

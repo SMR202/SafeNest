@@ -57,9 +57,12 @@ public class DashboardController {
     @FXML
     private VBox alertsContainer;
 
-    // Stat labels (added via lookup)
+    // Stat labels (now wired via FXML)
+    @FXML
     private Label activeDevicesLabel;
+    @FXML
     private Label activeAlertsLabel;
+    @FXML
     private Label eventsTodayLabel;
 
     private List<Alert> alerts = new ArrayList<>();
@@ -73,51 +76,11 @@ public class DashboardController {
             sidebarController.setActivePage("dashboard");
         }
 
-        // Load stat labels from FXML (using lookup after scene is rendered)
-        Platform.runLater(() -> {
-            findStatLabels();
-            loadDashboardData();
-        });
+        // Load dashboard data from backend
+        Platform.runLater(this::loadDashboardData);
 
         // Load camera images
         loadCameraImages();
-    }
-
-    /**
-     * Find stat labels in the FXML scene using lookup.
-     */
-    private void findStatLabels() {
-        try {
-            // Find stat value labels by traversing the scene
-            VBox root = (VBox) modeDisarmedBtn.getScene().getRoot();
-            List<Label> statValues = new ArrayList<>();
-            findStatValueLabels(root, statValues);
-
-            if (statValues.size() >= 3) {
-                activeDevicesLabel = statValues.get(0);
-                activeAlertsLabel = statValues.get(1);
-                eventsTodayLabel = statValues.get(2);
-            }
-        } catch (Exception e) {
-            System.err.println("Could not find stat labels: " + e.getMessage());
-        }
-    }
-
-    /**
-     * Recursively find all labels with "stat-value" style class.
-     */
-    private void findStatValueLabels(javafx.scene.Parent parent, List<Label> results) {
-        for (javafx.scene.Node node : parent.getChildrenUnmodifiable()) {
-            if (node instanceof Label) {
-                Label label = (Label) node;
-                if (label.getStyleClass().contains("stat-value")) {
-                    results.add(label);
-                }
-            }
-            if (node instanceof javafx.scene.Parent) {
-                findStatValueLabels((javafx.scene.Parent) node, results);
-            }
-        }
     }
 
     /**

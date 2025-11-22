@@ -44,7 +44,7 @@
                     <HBox alignment="TOP_LEFT" spacing="16">
                         <VBox spacing="4" HBox.hgrow="ALWAYS">
                             <Label text="Active Devices" styleClass="stat-label"/>
-                            <Label text="12" styleClass="stat-value"/>
+                            <Label fx:id="activeDevicesLabel" text="12" styleClass="stat-value"/>
                             <Label text="All operational" styleClass="stat-subtext"/>
                         </VBox>
                         <StackPane styleClass="stat-icon-box, stat-icon-green">
@@ -61,7 +61,7 @@
                     <HBox alignment="TOP_LEFT" spacing="16">
                         <VBox spacing="4" HBox.hgrow="ALWAYS">
                             <Label text="Active Alerts" styleClass="stat-label"/>
-                            <Label text="3" styleClass="stat-value"/>
+                            <Label fx:id="activeAlertsLabel" text="3" styleClass="stat-value"/>
                             <Label text="2 need attention" styleClass="stat-subtext"/>
                         </VBox>
                         <StackPane styleClass="stat-icon-box, stat-icon-amber">
@@ -78,7 +78,7 @@
                     <HBox alignment="TOP_LEFT" spacing="16">
                         <VBox spacing="4" HBox.hgrow="ALWAYS">
                             <Label text="Events Today" styleClass="stat-label"/>
-                            <Label text="47" styleClass="stat-value"/>
+                            <Label fx:id="eventsTodayLabel" text="47" styleClass="stat-value"/>
                             <Label text="+12 from yesterday" styleClass="stat-subtext"/>
                         </VBox>
                         <StackPane styleClass="stat-icon-box, stat-icon-blue">

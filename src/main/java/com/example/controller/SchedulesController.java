@@ -1,8 +1,12 @@
 package com.example.controller;
 
+import com.example.mappers.ScheduleMapper;
 import com.example.model.Schedule;
+import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.dao.ScheduleDAO;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -12,8 +16,9 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.*;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class SchedulesController {
 
@@ -34,6 +39,7 @@ public class SchedulesController {
     private VBox schedulesContainer;
 
     private List<Schedule> schedules = new ArrayList<>();
+    private Map<Schedule, Integer> scheduleIdMap = new HashMap<>(); // Track backend schedule IDs
 
     @FXML
     public void initialize() {
@@ -46,31 +52,52 @@ public class SchedulesController {
             sidebarController.setSecurityMode(currentMode);
         }
 
-        // Initialize schedules data
-        initializeSchedules();
-
-        // Update stats
-        updateStats();
-
-        // Populate schedules
-        populateSchedules();
+        // Load schedules from database
+        loadSchedulesFromDatabase();
     }
 
-    private void initializeSchedules() {
-        schedules.add(new Schedule("1", "Morning Disarm", "Automatically disarm system when you wake up",
-                "07:00 AM", Arrays.asList("Mon", "Tue", "Wed", "Thu", "Fri"), "Disarm system", true));
+    private void loadSchedulesFromDatabase() {
+        Task<List<Schedule>> task = new Task<>() {
+            @Override
+            protected List<Schedule> call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    ScheduleDAO scheduleDAO = context.getScheduleDAO();
+                    int homeId = context.getCurrentHome().getHomeId();
 
-        schedules.add(new Schedule("2", "Evening Arm", "Arm system in home mode for the night",
-                "10:00 PM", Arrays.asList("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"), "Arm Home", true));
+                    List<com.safenest.model.Schedule> backendSchedules = scheduleDAO.findByHomeId(homeId);
+                    List<Schedule> frontendSchedules = new ArrayList<>();
+                    scheduleIdMap.clear();
 
-        schedules.add(new Schedule("3", "Workday Away Mode", "Full protection while at work",
-                "08:30 AM", Arrays.asList("Mon", "Tue", "Wed", "Thu", "Fri"), "Arm Away", true));
+                    for (com.safenest.model.Schedule backendSchedule : backendSchedules) {
+                        Schedule frontendSchedule = ScheduleMapper.toFrontendSchedule(backendSchedule);
+                        if (frontendSchedule != null) {
+                            frontendSchedules.add(frontendSchedule);
+                            scheduleIdMap.put(frontendSchedule, backendSchedule.getScheduleId());
+                        }
+                    }
 
-        schedules.add(new Schedule("4", "Weekend Sleep Mode", "Late morning disarm on weekends",
-                "09:00 AM", Arrays.asList("Sat", "Sun"), "Disarm system", false));
+                    return frontendSchedules;
 
-        schedules.add(new Schedule("5", "Vacation Mode", "Full protection all day",
-                "12:00 AM", Arrays.asList("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"), "Arm Away", false));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return new ArrayList<>();
+                }
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            schedules = task.getValue();
+            updateStats();
+            populateSchedules();
+        });
+
+        task.setOnFailed(e -> {
+            System.err.println("Failed to load schedules: " + task.getException().getMessage());
+            task.getException().printStackTrace();
+        });
+
+        new Thread(task).start();
     }
 
     private void updateStats() {
@@ -240,12 +267,16 @@ public class SchedulesController {
         toggle.setMinHeight(24);
         toggle.setPrefHeight(24);
         toggle.setOnAction(e -> {
-            schedule.setEnabled(toggle.isSelected());
+            boolean newEnabledState = toggle.isSelected();
+            schedule.setEnabled(newEnabledState);
             toggleLabel.setText(schedule.isEnabled() ? "Enabled" : "Disabled");
             updateStats();
+
+            // Persist to database
+            updateScheduleInDatabase(schedule);
+
+            // Refresh UI to show icon changes
             populateSchedules();
-            System.out
-                    .println("Schedule " + schedule.getName() + " " + (schedule.isEnabled() ? "enabled" : "disabled"));
         });
 
         toggleBox.getChildren().addAll(toggleLabel, toggle);
@@ -257,6 +288,48 @@ public class SchedulesController {
         card.getChildren().add(content);
 
         return card;
+    }
+
+    private void updateScheduleInDatabase(Schedule schedule) {
+        Integer scheduleId = scheduleIdMap.get(schedule);
+        if (scheduleId == null)
+            return;
+
+        Task<Boolean> task = new Task<>() {
+            @Override
+            protected Boolean call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    ScheduleDAO scheduleDAO = context.getScheduleDAO();
+                    int homeId = context.getCurrentHome().getHomeId();
+
+                    // Convert frontend to backend
+                    com.safenest.model.Schedule backendSchedule = ScheduleMapper.toBackendSchedule(schedule, homeId);
+                    backendSchedule.setScheduleId(scheduleId);
+
+                    return scheduleDAO.update(backendSchedule);
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return false;
+                }
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            if (task.getValue()) {
+                System.out.println("Schedule updated: " + schedule.getName() + " - " +
+                        (schedule.isEnabled() ? "enabled" : "disabled"));
+            } else {
+                System.err.println("Failed to update schedule: " + schedule.getName());
+            }
+        });
+
+        task.setOnFailed(e -> {
+            System.err.println("Error updating schedule: " + task.getException().getMessage());
+        });
+
+        new Thread(task).start();
     }
 
     @FXML

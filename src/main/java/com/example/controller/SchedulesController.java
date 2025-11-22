@@ -10,15 +10,18 @@ import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Label;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.Button;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class SchedulesController {
 
@@ -334,6 +337,240 @@ public class SchedulesController {
 
     @FXML
     private void handleCreateSchedule() {
-        System.out.println("Create Schedule clicked");
+        showCreateScheduleDialog();
+    }
+
+    private void showCreateScheduleDialog() {
+        Stage dialog = new Stage();
+        dialog.initModality(Modality.APPLICATION_MODAL);
+        dialog.setTitle("Create New Schedule");
+
+        // Main container
+        VBox root = new VBox();
+        root.getStyleClass().add("dialog-container");
+        root.setPadding(new Insets(24));
+        root.setSpacing(20);
+        root.setStyle("-fx-background-color: #f8f9fa;");
+
+        // Title
+        Label titleLabel = new Label("Create New Schedule");
+        titleLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;");
+
+        // Form container
+        VBox formContainer = new VBox();
+        formContainer.setSpacing(16);
+        formContainer.setStyle("-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 24;");
+
+        // Schedule Name
+        VBox nameField = createFormField("Schedule Name", "e.g., Morning Disarm");
+        TextField nameInput = (TextField) ((VBox) nameField.getChildren().get(1)).getChildren().get(0);
+
+        // Description
+        VBox descField = createFormField("Description", "Brief description of this schedule");
+        TextField descInput = (TextField) ((VBox) descField.getChildren().get(1)).getChildren().get(0);
+
+        // Action Selection
+        Label actionLabel = new Label("Action");
+        actionLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #374151;");
+
+        HBox actionBox = new HBox();
+        actionBox.setSpacing(12);
+
+        ToggleGroup actionGroup = new ToggleGroup();
+
+        RadioButton armRadio = new RadioButton("Arm System");
+        armRadio.setToggleGroup(actionGroup);
+        armRadio.setSelected(true);
+        armRadio.setStyle("-fx-font-size: 14px;");
+
+        RadioButton disarmRadio = new RadioButton("Disarm System");
+        disarmRadio.setToggleGroup(actionGroup);
+        disarmRadio.setStyle("-fx-font-size: 14px;");
+
+        actionBox.getChildren().addAll(armRadio, disarmRadio);
+
+        VBox actionField = new VBox(8);
+        actionField.getChildren().addAll(actionLabel, actionBox);
+
+        // Time Selection
+        Label timeLabel = new Label("Time");
+        timeLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #374151;");
+
+        HBox timeBox = new HBox();
+        timeBox.setSpacing(8);
+
+        ComboBox<String> hourCombo = new ComboBox<>();
+        for (int i = 1; i <= 12; i++) {
+            hourCombo.getItems().add(String.format("%02d", i));
+        }
+        hourCombo.setValue("07");
+        hourCombo.setPrefWidth(80);
+
+        Label colonLabel = new Label(":");
+        colonLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+
+        ComboBox<String> minuteCombo = new ComboBox<>();
+        minuteCombo.getItems().addAll("00", "15", "30", "45");
+        minuteCombo.setValue("00");
+        minuteCombo.setPrefWidth(80);
+
+        ComboBox<String> ampmCombo = new ComboBox<>();
+        ampmCombo.getItems().addAll("AM", "PM");
+        ampmCombo.setValue("AM");
+        ampmCombo.setPrefWidth(80);
+
+        timeBox.getChildren().addAll(hourCombo, colonLabel, minuteCombo, ampmCombo);
+
+        VBox timeField = new VBox(8);
+        timeField.getChildren().addAll(timeLabel, timeBox);
+
+        // Days Selection
+        Label daysLabel = new Label("Repeat On");
+        daysLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #374151;");
+
+        HBox daysBox = new HBox();
+        daysBox.setSpacing(8);
+
+        String[] dayNames = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+        List<CheckBox> dayCheckBoxes = new ArrayList<>();
+
+        for (String day : dayNames) {
+            CheckBox dayCheck = new CheckBox(day);
+            dayCheck.setSelected(true);
+            dayCheck.setStyle("-fx-font-size: 13px;");
+            dayCheckBoxes.add(dayCheck);
+            daysBox.getChildren().add(dayCheck);
+        }
+
+        VBox daysField = new VBox(8);
+        daysField.getChildren().addAll(daysLabel, daysBox);
+
+        // Add all fields to form
+        formContainer.getChildren().addAll(nameField, descField, actionField, timeField, daysField);
+
+        // Buttons
+        HBox buttonBox = new HBox();
+        buttonBox.setSpacing(12);
+        buttonBox.setAlignment(Pos.CENTER_RIGHT);
+
+        Button cancelBtn = new Button("Cancel");
+        cancelBtn.getStyleClass().add("secondary-btn");
+        cancelBtn.setPrefWidth(100);
+        cancelBtn.setOnAction(e -> dialog.close());
+
+        Button createBtn = new Button("Create");
+        createBtn.getStyleClass().add("primary-btn");
+        createBtn.setPrefWidth(100);
+        createBtn.setOnAction(e -> {
+            String name = nameInput.getText().trim();
+            String description = descInput.getText().trim();
+
+            if (name.isEmpty()) {
+                showAlert("Please enter a schedule name");
+                return;
+            }
+
+            String action = armRadio.isSelected() ? "ARM" : "DISARM";
+            String time = hourCombo.getValue() + ":" + minuteCombo.getValue() + " " + ampmCombo.getValue();
+
+            List<String> selectedDays = dayCheckBoxes.stream()
+                    .filter(CheckBox::isSelected)
+                    .map(CheckBox::getText)
+                    .collect(Collectors.toList());
+
+            if (selectedDays.isEmpty()) {
+                showAlert("Please select at least one day");
+                return;
+            }
+
+            // Create schedule
+            createScheduleInDatabase(name, description, action, time, selectedDays);
+            dialog.close();
+        });
+
+        buttonBox.getChildren().addAll(cancelBtn, createBtn);
+
+        // Add everything to root
+        root.getChildren().addAll(titleLabel, formContainer, buttonBox);
+
+        // Create scene and show
+        Scene scene = new Scene(root, 500, 600);
+        scene.getStylesheets().add(getClass().getResource("/com/example/styles.css").toExternalForm());
+        dialog.setScene(scene);
+        dialog.showAndWait();
+    }
+
+    private VBox createFormField(String label, String placeholder) {
+        VBox field = new VBox();
+        field.setSpacing(8);
+
+        Label fieldLabel = new Label(label);
+        fieldLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #374151;");
+
+        VBox inputContainer = new VBox();
+        TextField input = new TextField();
+        input.setPromptText(placeholder);
+        input.setStyle("-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 6; -fx-border-radius: 6;");
+        input.setPrefHeight(40);
+        inputContainer.getChildren().add(input);
+
+        field.getChildren().addAll(fieldLabel, inputContainer);
+        return field;
+    }
+
+    private void createScheduleInDatabase(String name, String description, String action,
+            String time, List<String> days) {
+        Task<Boolean> task = new Task<>() {
+            @Override
+            protected Boolean call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    ScheduleDAO scheduleDAO = context.getScheduleDAO();
+                    int homeId = context.getCurrentHome().getHomeId();
+
+                    // Create frontend schedule first
+                    String tempId = "new";
+                    Schedule frontendSchedule = new Schedule(tempId, name, description, time,
+                            days, action, true);
+
+                    // Convert to backend
+                    com.safenest.model.Schedule backendSchedule = ScheduleMapper.toBackendSchedule(frontendSchedule,
+                            homeId);
+
+                    // Save to database
+                    com.safenest.model.Schedule saved = scheduleDAO.create(backendSchedule);
+
+                    return saved != null;
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return false;
+                }
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            if (task.getValue()) {
+                System.out.println("Schedule created successfully");
+                // Reload schedules
+                loadSchedulesFromDatabase();
+            } else {
+                showAlert("Failed to create schedule");
+            }
+        });
+
+        task.setOnFailed(e -> {
+            showAlert("Error creating schedule: " + task.getException().getMessage());
+        });
+
+        new Thread(task).start();
+    }
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Input Required");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

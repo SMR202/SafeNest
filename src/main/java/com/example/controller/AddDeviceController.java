@@ -1,7 +1,16 @@
 package com.example.controller;
 
+import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.dao.CameraDAO;
+import com.safenest.dao.SensorDAO;
+import com.safenest.model.Camera;
+import com.safenest.model.Sensor;
+import com.safenest.model.enums.DeviceStatus;
+import com.safenest.model.enums.DeviceType;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -31,6 +40,11 @@ public class AddDeviceController {
     private String currentStep = "select"; // select, configure, connect, complete
     private String selectedDeviceType = "";
     private String selectedDeviceName = "";
+
+    // Form data
+    private String deviceName = "";
+    private String deviceLocation = "";
+    private String deviceZone = "";
 
     @FXML
     public void initialize() {
@@ -276,6 +290,21 @@ public class AddDeviceController {
         Button continueBtn = new Button("Continue");
         continueBtn.getStyleClass().add("primary-btn");
         continueBtn.setOnAction(e -> {
+            // Store form data
+            deviceName = nameInput.getText().trim();
+            deviceLocation = locationCombo.getValue();
+            deviceZone = zoneCombo.getValue();
+
+            // Validate
+            if (deviceName.isEmpty()) {
+                showAlert("Please enter a device name");
+                return;
+            }
+            if (deviceLocation == null || deviceLocation.isEmpty()) {
+                showAlert("Please select a location");
+                return;
+            }
+
             currentStep = "connect";
             buildProgressSteps();
             showConnectStep();
@@ -349,6 +378,9 @@ public class AddDeviceController {
         Button skipBtn = new Button("Skip for Now");
         skipBtn.getStyleClass().add("primary-btn");
         skipBtn.setOnAction(e -> {
+            // Save device to database
+            saveDeviceToDatabase();
+
             currentStep = "complete";
             buildProgressSteps();
             showCompleteStep();
@@ -456,5 +488,95 @@ public class AddDeviceController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void saveDeviceToDatabase() {
+        Task<Boolean> task = new Task<>() {
+            @Override
+            protected Boolean call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    int homeId = context.getCurrentHome().getHomeId();
+
+                    if (selectedDeviceType.equals("camera")) {
+                        // Create Camera
+                        Camera camera = new Camera();
+                        camera.setHomeId(homeId);
+                        camera.setZoneId(null); // Optional zone mapping can be added later
+                        camera.setDeviceType(DeviceType.CAMERA);
+                        camera.setName(deviceName);
+                        camera.setModel("Generic Model"); // Default model
+                        camera.setStatus(DeviceStatus.ONLINE);
+                        camera.setLocation(deviceLocation);
+                        camera.setResolution("1080p"); // Default resolution
+                        camera.setRecordingMode("Continuous"); // Default recording mode
+
+                        CameraDAO cameraDAO = context.getCameraDAO();
+                        Camera saved = cameraDAO.create(camera);
+                        return saved != null;
+
+                    } else {
+                        // Create Sensor (for door, window, motion)
+                        Sensor sensor = new Sensor();
+                        sensor.setHomeId(homeId);
+                        sensor.setZoneId(null);
+
+                        // Map sensor type name
+                        String sensorTypeName;
+                        switch (selectedDeviceType) {
+                            case "door":
+                                sensorTypeName = "Door";
+                                break;
+                            case "window":
+                                sensorTypeName = "Window";
+                                break;
+                            case "motion":
+                                sensorTypeName = "Motion";
+                                break;
+                            default:
+                                sensorTypeName = "Motion";
+                        }
+
+                        sensor.setDeviceType(DeviceType.SENSOR);
+                        sensor.setName(deviceName);
+                        sensor.setModel("Generic Model");
+                        sensor.setStatus(DeviceStatus.ONLINE);
+                        sensor.setLocation(deviceLocation);
+                        sensor.setSensorType(sensorTypeName);
+                        sensor.setSensitivity(50); // Default sensitivity
+                        sensor.setThreshold(0.0f); // Default threshold
+
+                        SensorDAO sensorDAO = context.getSensorDAO();
+                        Sensor saved = sensorDAO.create(sensor);
+                        return saved != null;
+                    }
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return false;
+                }
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            Boolean success = task.getValue();
+            if (!success) {
+                Platform.runLater(() -> showAlert("Failed to save device to database"));
+            }
+        });
+
+        task.setOnFailed(e -> {
+            Platform.runLater(() -> showAlert("Error saving device: " + task.getException().getMessage()));
+        });
+
+        new Thread(task).start();
+    }
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Input Required");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

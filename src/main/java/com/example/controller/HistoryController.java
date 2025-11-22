@@ -1,8 +1,16 @@
 package com.example.controller;
 
+import com.example.mappers.HistoryEventMapper;
 import com.example.model.HistoryEvent;
+import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.dao.DeviceDAO;
+import com.safenest.dao.EventDAO;
+import com.safenest.model.Device;
+import com.safenest.model.Event;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -57,45 +65,62 @@ public class HistoryController {
             sidebarController.setSecurityMode(currentMode);
         }
 
-        // Initialize history data
-        initializeHistoryEvents();
-
-        // Update stats
-        updateStats();
-
-        // Populate timeline
-        populateTimeline();
+        // Load events from database
+        loadHistoryFromDatabase();
     }
 
-    private void initializeHistoryEvents() {
-        LocalDateTime now = LocalDateTime.now();
+    private void loadHistoryFromDatabase() {
+        Task<List<HistoryEvent>> task = new Task<>() {
+            @Override
+            protected List<HistoryEvent> call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    EventDAO eventDAO = context.getEventDAO();
+                    DeviceDAO deviceDAO = context.getDeviceDAO();
 
-        historyEvents.add(new HistoryEvent("1", "motion", "Motion detected in front yard area",
-                "Front Yard", "medium", now.minusHours(4).minusMinutes(18), "Sarah Johnson", "Mobile App"));
+                    List<Event> backendEvents = eventDAO.findAll();
+                    List<HistoryEvent> frontendEvents = new ArrayList<>();
 
-        historyEvents.add(new HistoryEvent("2", "door", "Back door opened",
-                "Back Door", "low", now.minusHours(4).minusMinutes(8), "Sarah Johnson", "Mobile App"));
+                    for (Event event : backendEvents) {
+                        // Get device details
+                        Device device = deviceDAO.findById(event.getDeviceId());
+                        String deviceName = device != null ? device.getName() : "Unknown Device";
+                        String location = device != null ? device.getLocation() : "Unknown";
 
-        historyEvents.add(new HistoryEvent("3", "camera", "Recording started",
-                "Driveway", "low", now.minusHours(3).minusMinutes(53), "Sarah Johnson", "Mobile App"));
+                        // Convert to frontend model
+                        // Note: We don't have user info in Events table, so we default to "System"
+                        HistoryEvent frontendEvent = HistoryEventMapper.toFrontendHistoryEvent(
+                                event, "System", deviceName, location);
 
-        historyEvents.add(new HistoryEvent("4", "door", "Door unlocked",
-                "Front Door", "low", now.minusHours(5).minusMinutes(14), "John Smith", "Keypad"));
+                        if (frontendEvent != null) {
+                            frontendEvents.add(frontendEvent);
+                        }
+                    }
 
-        historyEvents.add(new HistoryEvent("5", "motion", "Motion detected",
-                "Garage", "low", now.minusHours(4).minusMinutes(14), "System", "Motion Sensor"));
+                    // Sort by timestamp descending (newest first)
+                    frontendEvents.sort((e1, e2) -> e2.getTimestamp().compareTo(e1.getTimestamp()));
 
-        historyEvents.add(new HistoryEvent("6", "window", "Window opened",
-                "Living Room", "medium", now.minusDays(1), "System", "Window Sensor"));
+                    return frontendEvents;
 
-        historyEvents.add(new HistoryEvent("7", "door", "Door closed",
-                "Back Door", "low", now.minusDays(1), "System", "Door Sensor"));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return new ArrayList<>();
+                }
+            }
+        };
 
-        historyEvents.add(new HistoryEvent("8", "motion", "Motion detected",
-                "Front Yard", "medium", now.minusDays(2), "System", "Motion Sensor"));
+        task.setOnSucceeded(e -> {
+            historyEvents = task.getValue();
+            updateStats();
+            populateTimeline();
+        });
 
-        historyEvents.add(new HistoryEvent("9", "camera", "Recording stopped",
-                "Backyard", "low", now.minusDays(3), "Sarah Johnson", "Mobile App"));
+        task.setOnFailed(e -> {
+            System.err.println("Failed to load history: " + task.getException().getMessage());
+            task.getException().printStackTrace();
+        });
+
+        new Thread(task).start();
     }
 
     private void updateStats() {

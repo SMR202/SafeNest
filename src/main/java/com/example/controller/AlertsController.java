@@ -1,8 +1,19 @@
 package com.example.controller;
 
+import com.example.mappers.AlertMapper;
 import com.example.model.AlertItem;
+import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.dao.AlertDAO;
+import com.safenest.dao.DeviceDAO;
+import com.safenest.dao.EventDAO;
+import com.safenest.model.Alert;
+import com.safenest.model.Device;
+import com.safenest.model.Event;
+import com.safenest.model.enums.AlertStatus;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,7 +25,9 @@ import javafx.scene.layout.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertsController {
@@ -52,6 +65,7 @@ public class AlertsController {
     private VBox alertsContainer;
 
     private List<AlertItem> allAlerts = new ArrayList<>();
+    private Map<AlertItem, Integer> alertIdMap = new HashMap<>(); // Track backend alert IDs
     private String currentFilter = "all";
 
     @FXML
@@ -65,27 +79,69 @@ public class AlertsController {
             sidebarController.setSecurityMode(currentMode);
         }
 
-        // Initialize alerts data
-        initializeAlerts();
-
-        // Update stats
-        updateStats();
-
-        // Populate alerts
-        populateAlerts();
+        // Load alerts from database
+        loadAlertsFromDatabase();
     }
 
-    private void initializeAlerts() {
-        allAlerts.add(new AlertItem("Motion detected in front yard area", "Front Yard", "medium",
-                LocalDateTime.now().minusMinutes(5)));
-        allAlerts.add(new AlertItem("Back door opened", "Back Door", "low",
-                LocalDateTime.now().minusMinutes(15)));
-        allAlerts.add(new AlertItem("Recording started", "Driveway", "low",
-                LocalDateTime.now().minusMinutes(30)));
-        allAlerts.add(new AlertItem("Window sensor triggered", "Living Room", "medium",
-                LocalDateTime.now().minusHours(1)));
-        allAlerts.add(new AlertItem("Motion detected at entrance", "Front Door", "high",
-                LocalDateTime.now().minusHours(2)));
+    private void loadAlertsFromDatabase() {
+        Task<List<AlertItem>> task = new Task<>() {
+            @Override
+            protected List<AlertItem> call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    AlertDAO alertDAO = context.getAlertDAO();
+                    EventDAO eventDAO = context.getEventDAO();
+                    DeviceDAO deviceDAO = context.getDeviceDAO();
+
+                    List<Alert> backendAlerts = alertDAO.findAll();
+                    List<AlertItem> frontendAlerts = new ArrayList<>();
+                    alertIdMap.clear();
+
+                    for (Alert alert : backendAlerts) {
+                        // Skip resolved and acknowledged alerts
+                        if (alert.getStatus() == AlertStatus.RESOLVED ||
+                                alert.getStatus() == AlertStatus.ACKNOWLEDGED) {
+                            continue;
+                        }
+
+                        // Get associated event
+                        Event event = eventDAO.findById(alert.getEventId());
+                        if (event == null)
+                            continue;
+
+                        // Get device location
+                        Device device = deviceDAO.findById(event.getDeviceId());
+                        String location = device != null ? device.getLocation() : "Unknown";
+
+                        // Convert to frontend model
+                        AlertItem frontendAlert = AlertMapper.toFrontendAlert(alert, event, location);
+                        if (frontendAlert != null) {
+                            frontendAlerts.add(frontendAlert);
+                            alertIdMap.put(frontendAlert, alert.getAlertId());
+                        }
+                    }
+
+                    return frontendAlerts;
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return new ArrayList<>();
+                }
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            allAlerts = task.getValue();
+            updateStats();
+            populateAlerts();
+        });
+
+        task.setOnFailed(e -> {
+            System.err.println("Failed to load alerts: " + task.getException().getMessage());
+            task.getException().printStackTrace();
+        });
+
+        new Thread(task).start();
     }
 
     private void updateStats() {
@@ -244,17 +300,67 @@ public class AlertsController {
     }
 
     private void markAsResolved(AlertItem alert) {
-        allAlerts.remove(alert);
-        updateStats();
-        populateAlerts();
-        System.out.println("Alert resolved: " + alert.getMessage());
+        Integer alertId = alertIdMap.get(alert);
+        if (alertId == null)
+            return;
+
+        Task<Boolean> task = new Task<>() {
+            @Override
+            protected Boolean call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    AlertDAO alertDAO = context.getAlertDAO();
+                    return alertDAO.updateStatus(alertId, AlertStatus.RESOLVED);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return false;
+                }
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            if (task.getValue()) {
+                allAlerts.remove(alert);
+                alertIdMap.remove(alert);
+                updateStats();
+                populateAlerts();
+                System.out.println("Alert resolved: " + alert.getMessage());
+            }
+        });
+
+        new Thread(task).start();
     }
 
     private void dismissAlert(AlertItem alert) {
-        allAlerts.remove(alert);
-        updateStats();
-        populateAlerts();
-        System.out.println("Alert dismissed: " + alert.getMessage());
+        Integer alertId = alertIdMap.get(alert);
+        if (alertId == null)
+            return;
+
+        Task<Boolean> task = new Task<>() {
+            @Override
+            protected Boolean call() {
+                try {
+                    ApplicationContext context = ApplicationContext.getInstance();
+                    AlertDAO alertDAO = context.getAlertDAO();
+                    return alertDAO.updateStatus(alertId, AlertStatus.ACKNOWLEDGED);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return false;
+                }
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            if (task.getValue()) {
+                allAlerts.remove(alert);
+                alertIdMap.remove(alert);
+                updateStats();
+                populateAlerts();
+                System.out.println("Alert dismissed: " + alert.getMessage());
+            }
+        });
+
+        new Thread(task).start();
     }
 
     @FXML

@@ -4,6 +4,7 @@ import com.example.util.ApplicationContext;
 import com.safenest.model.Home;
 import com.safenest.model.User;
 import com.safenest.service.AuthenticationService;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,10 +13,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.prefs.Preferences;
 
 public class LoginController {
 
@@ -33,11 +36,32 @@ public class LoginController {
 
     private TextField visiblePasswordField;
     private boolean isPasswordVisible = false;
+    private de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView passwordIcon;
+
+    // Preferences for Remember Me
+    private static final String PREFS_EMAIL_KEY = "saved_email";
+    private static final String PREFS_REMEMBER_KEY = "remember_me";
+    private final Preferences prefs = Preferences.userNodeForPackage(LoginController.class);
 
     @FXML
     public void initialize() {
-        // Set default email from the design
-        emailField.setText("sameeramjad202@gmail.com");
+        // Load saved credentials if Remember Me was checked
+        boolean rememberMe = prefs.getBoolean(PREFS_REMEMBER_KEY, false);
+        if (rememberMe) {
+            String savedEmail = prefs.get(PREFS_EMAIL_KEY, "");
+            if (!savedEmail.isEmpty()) {
+                emailField.setText(savedEmail);
+                rememberMeCheckbox.setSelected(true);
+            }
+        } else {
+            // Set default email from the design
+            emailField.setText("sameeramjad202@gmail.com");
+        }
+
+        // Get the icon from the button
+        if (togglePasswordBtn != null && togglePasswordBtn.getGraphic() instanceof FontAwesomeIconView) {
+            passwordIcon = (FontAwesomeIconView) togglePasswordBtn.getGraphic();
+        }
 
         // Add enter key support
         emailField.setOnKeyPressed(this::handleEnterKey);
@@ -47,7 +71,7 @@ public class LoginController {
     @FXML
     private void handleSignIn() {
         String email = emailField.getText().trim();
-        String password = passwordField.getText();
+        String password = isPasswordVisible ? visiblePasswordField.getText() : passwordField.getText();
 
         if (email.isEmpty()) {
             showAlert("Validation Error", "Please enter your email address.");
@@ -89,6 +113,15 @@ public class LoginController {
                 if (user != null) {
                     // Authentication successful
                     System.out.println("✅ Login successful: " + user.getName());
+
+                    // Handle Remember Me
+                    if (rememberMeCheckbox.isSelected()) {
+                        prefs.put(PREFS_EMAIL_KEY, email);
+                        prefs.putBoolean(PREFS_REMEMBER_KEY, true);
+                    } else {
+                        prefs.remove(PREFS_EMAIL_KEY);
+                        prefs.putBoolean(PREFS_REMEMBER_KEY, false);
+                    }
 
                     // Store user in ApplicationContext
                     ApplicationContext ctx = ApplicationContext.getInstance();
@@ -174,15 +207,44 @@ public class LoginController {
 
     @FXML
     private void togglePasswordVisibility() {
-        // This is a simplified version - in production you'd swap between
-        // PasswordField and TextField
-        isPasswordVisible = !isPasswordVisible;
+        if (passwordField.getParent() instanceof HBox) {
+            HBox container = (HBox) passwordField.getParent();
 
-        if (isPasswordVisible) {
-            togglePasswordBtn.setText("🙈");
-            showInfo("Toggle Password", "Password visibility toggled (full implementation requires UI swap).");
-        } else {
-            togglePasswordBtn.setText("👁");
+            if (!isPasswordVisible) {
+                // Show password: Replace PasswordField with TextField
+                if (visiblePasswordField == null) {
+                    visiblePasswordField = new TextField();
+                    visiblePasswordField.getStyleClass().add("custom-textfield");
+                    HBox.setHgrow(visiblePasswordField, javafx.scene.layout.Priority.ALWAYS);
+                }
+
+                visiblePasswordField.setText(passwordField.getText());
+                int index = container.getChildren().indexOf(passwordField);
+                container.getChildren().set(index, visiblePasswordField);
+                visiblePasswordField.requestFocus();
+                visiblePasswordField.positionCaret(visiblePasswordField.getText().length());
+
+                // Change icon to EYE_SLASH
+                if (passwordIcon != null) {
+                    passwordIcon.setGlyphName("EYE_SLASH");
+                }
+
+                isPasswordVisible = true;
+            } else {
+                // Hide password: Replace TextField with PasswordField
+                passwordField.setText(visiblePasswordField.getText());
+                int index = container.getChildren().indexOf(visiblePasswordField);
+                container.getChildren().set(index, passwordField);
+                passwordField.requestFocus();
+                passwordField.positionCaret(passwordField.getText().length());
+
+                // Change icon back to EYE
+                if (passwordIcon != null) {
+                    passwordIcon.setGlyphName("EYE");
+                }
+
+                isPasswordVisible = false;
+            }
         }
     }
 

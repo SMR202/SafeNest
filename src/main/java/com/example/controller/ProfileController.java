@@ -14,8 +14,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.control.Separator;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
@@ -145,13 +144,11 @@ public class ProfileController {
                     }
 
                     // Get resolved alerts count
-                    List<Alert> allAlerts = alertDAO.findAll();
+                    List<com.safenest.model.Alert> allAlerts = alertDAO.findAll();
                     long resolvedCount = allAlerts.stream()
                             .filter(alert -> alert.getStatus() == AlertStatus.RESOLVED ||
                                     alert.getStatus() == AlertStatus.ACKNOWLEDGED)
-                            .count();
-
-                    // Update UI on JavaFX thread
+                            .count(); // Update UI on JavaFX thread
                     String finalInitials = initials;
                     String finalRole = role;
                     String finalAddress = address;
@@ -363,6 +360,131 @@ public class ProfileController {
         item.getChildren().add(content);
 
         return item;
+    }
+
+    @FXML
+    private void handleEditProfile() {
+        ApplicationContext context = ApplicationContext.getInstance();
+        User currentUser = context.getCurrentUser();
+        Home currentHome = context.getCurrentHome();
+
+        if (currentUser == null) {
+            showAlert("Error", "No user logged in.");
+            return;
+        }
+
+        // Create custom dialog
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Edit Profile");
+        dialog.setHeaderText("Update your profile information");
+
+        // Set button types
+        ButtonType saveButtonType = new ButtonType("Save", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, ButtonType.CANCEL);
+
+        // Create form
+        VBox content = new VBox(15);
+        content.setPadding(new Insets(20));
+
+        Label nameLabel = new Label("Full Name:");
+        nameLabel.setStyle("-fx-font-weight: bold;");
+        TextField nameField = new TextField(currentUser.getName());
+
+        Label emailLabel = new Label("Email:");
+        emailLabel.setStyle("-fx-font-weight: bold;");
+        TextField emailField = new TextField(currentUser.getEmail());
+
+        Label addressLabel = new Label("Home Address:");
+        addressLabel.setStyle("-fx-font-weight: bold;");
+        TextField addressField = new TextField(
+                currentHome != null ? currentHome.getAddress() : "");
+
+        content.getChildren().addAll(nameLabel, nameField, emailLabel, emailField, addressLabel, addressField);
+        dialog.getDialogPane().setContent(content);
+
+        // Apply styles
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/com/example/styles.css").toExternalForm());
+
+        // Handle result
+        dialog.showAndWait().ifPresent(result -> {
+            if (result == saveButtonType) {
+                String newName = nameField.getText().trim();
+                String newEmail = emailField.getText().trim();
+                String newAddress = addressField.getText().trim();
+
+                // Validation
+                if (newName.isEmpty() || newEmail.isEmpty()) {
+                    showAlert("Validation Error", "Name and email are required.");
+                    return;
+                }
+
+                if (!isValidEmail(newEmail)) {
+                    showAlert("Validation Error", "Please enter a valid email address.");
+                    return;
+                }
+
+                // Update in database
+                Task<Boolean> updateTask = new Task<>() {
+                    @Override
+                    protected Boolean call() {
+                        try {
+                            UserDAO userDAO = context.getUserDAO();
+                            HomeDAO homeDAO = context.getHomeDAO();
+
+                            // Update user
+                            currentUser.setName(newName);
+                            currentUser.setEmail(newEmail);
+                            userDAO.update(currentUser);
+
+                            // Update home address if changed
+                            if (currentHome != null && !newAddress.isEmpty()) {
+                                currentHome.setAddress(newAddress);
+                                homeDAO.update(currentHome);
+                            }
+
+                            return true;
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            return false;
+                        }
+                    }
+                };
+
+                updateTask.setOnSucceeded(e -> {
+                    if (updateTask.getValue()) {
+                        showInfo("Success", "Profile updated successfully!");
+                        // Reload profile data
+                        loadProfileData();
+                    } else {
+                        showAlert("Error", "Failed to update profile.");
+                    }
+                });
+
+                new Thread(updateTask).start();
+            }
+        });
+    }
+
+    private boolean isValidEmail(String email) {
+        String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        return email.matches(emailRegex);
+    }
+
+    private void showAlert(String title, String message) {
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showInfo(String title, String message) {
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
+                javafx.scene.control.Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     @FXML

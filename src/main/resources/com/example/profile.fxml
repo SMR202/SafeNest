@@ -85,7 +85,7 @@
                             <Separator styleClass="profile-separator"/>
                             
                             <!-- Edit Button -->
-                            <Button styleClass="profile-edit-btn" maxWidth="Infinity">
+                            <Button styleClass="profile-edit-btn" maxWidth="Infinity" onAction="#handleEditProfile">
                                 <graphic>
                                     <HBox spacing="8" alignment="CENTER">
                                         <FontAwesomeIconView glyphName="EDIT" styleClass="btn-icon" size="14"/>

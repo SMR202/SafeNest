@@ -1,6 +1,9 @@
 package com.example.controller;
 
+import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.model.User;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -53,6 +56,32 @@ public class SidebarController {
         // Load current security mode from manager
         String currentMode = SecurityModeManager.getInstance().getCurrentMode();
         setSecurityMode(currentMode);
+
+        // Load user info
+        loadUserInfo();
+    }
+
+    private void loadUserInfo() {
+        try {
+            ApplicationContext context = ApplicationContext.getInstance();
+            User user = context.getCurrentUser();
+            if (user != null) {
+                updateUserInfo(user.getName(), user.getRole().toString());
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to load user info: " + e.getMessage());
+        }
+    }
+
+    public void updateUserInfo(String name, String role) {
+        Platform.runLater(() -> {
+            if (userNameLabel != null) {
+                userNameLabel.setText(name);
+            }
+            if (userRoleLabel != null) {
+                userRoleLabel.setText(role);
+            }
+        });
     }
 
     public void setActivePage(String page) {

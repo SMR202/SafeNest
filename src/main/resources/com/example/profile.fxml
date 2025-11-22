@@ -50,7 +50,7 @@
                             <!-- Avatar -->
                             <StackPane>
                                 <StackPane styleClass="profile-avatar">
-                                    <Label text="SJ" styleClass="profile-avatar-text"/>
+                                    <Label fx:id="avatarLabel" text="SJ" styleClass="profile-avatar-text"/>
                                 </StackPane>
                                 <Button styleClass="profile-camera-btn">
                                     <graphic>
@@ -61,23 +61,23 @@
                             
                             <!-- Name and Role -->
                             <VBox spacing="8" alignment="CENTER">
-                                <Label text="Sarah Johnson" styleClass="profile-name"/>
-                                <Label text="Administrator" styleClass="profile-role-badge"/>
+                                <Label fx:id="nameLabel" text="Sarah Johnson" styleClass="profile-name"/>
+                                <Label fx:id="roleLabel" text="Administrator" styleClass="profile-role-badge"/>
                             </VBox>
                             
                             <!-- Contact Info -->
                             <VBox spacing="12" styleClass="profile-contact-box">
                                 <HBox spacing="12" alignment="CENTER_LEFT">
                                     <FontAwesomeIconView glyphName="ENVELOPE" styleClass="profile-contact-icon" size="14"/>
-                                    <Label text="sarah.johnson@email.com" styleClass="profile-contact-text"/>
+                                    <Label fx:id="emailLabel" text="sarah.johnson@email.com" styleClass="profile-contact-text"/>
                                 </HBox>
-                                <HBox spacing="12" alignment="CENTER_LEFT">
+                                <HBox fx:id="phoneBox" spacing="12" alignment="CENTER_LEFT">
                                     <FontAwesomeIconView glyphName="PHONE" styleClass="profile-contact-icon" size="14"/>
-                                    <Label text="+1 (555) 123-4567" styleClass="profile-contact-text"/>
+                                    <Label fx:id="phoneLabel" text="+1 (555) 123-4567" styleClass="profile-contact-text"/>
                                 </HBox>
                                 <HBox spacing="12" alignment="CENTER_LEFT">
                                     <FontAwesomeIconView glyphName="MAP_MARKER" styleClass="profile-contact-icon" size="14"/>
-                                    <Label text="San Francisco, CA" styleClass="profile-contact-text"/>
+                                    <Label fx:id="addressLabel" text="San Francisco, CA" styleClass="profile-contact-text"/>
                                 </HBox>
                             </VBox>
                             
@@ -111,7 +111,7 @@
                                         <FontAwesomeIconView glyphName="SHIELD" styleClass="profile-stat-icon" size="20"/>
                                     </StackPane>
                                     <Label text="Devices" styleClass="profile-stat-label" HBox.hgrow="ALWAYS"/>
-                                    <Label text="12" styleClass="profile-stat-value"/>
+                                    <Label fx:id="devicesCountLabel" text="12" styleClass="profile-stat-value"/>
                                 </HBox>
                                 
                                 <!-- Days Active -->
@@ -120,7 +120,7 @@
                                         <FontAwesomeIconView glyphName="CLOCK_ALT" styleClass="profile-stat-icon" size="20"/>
                                     </StackPane>
                                     <Label text="Days Active" styleClass="profile-stat-label" HBox.hgrow="ALWAYS"/>
-                                    <Label text="247" styleClass="profile-stat-value"/>
+                                    <Label fx:id="daysActiveLabel" text="247" styleClass="profile-stat-value"/>
                                 </HBox>
                                 
                                 <!-- Alerts Resolved -->
@@ -129,7 +129,7 @@
                                         <FontAwesomeIconView glyphName="TROPHY" styleClass="profile-stat-icon" size="20"/>
                                     </StackPane>
                                     <Label text="Alerts Resolved" styleClass="profile-stat-label" HBox.hgrow="ALWAYS"/>
-                                    <Label text="1,234" styleClass="profile-stat-value"/>
+                                    <Label fx:id="alertsResolvedLabel" text="1,234" styleClass="profile-stat-value"/>
                                 </HBox>
                             </VBox>
                         </VBox>
@@ -171,7 +171,7 @@
                                     </padding>
                                     <VBox spacing="4">
                                         <Label text="Default Mode" styleClass="profile-pref-label"/>
-                                        <Label text="Armed Home" styleClass="profile-pref-value"/>
+                                        <Label fx:id="defaultModeLabel" text="Armed Home" styleClass="profile-pref-value"/>
                                     </VBox>
                                 </VBox>
                                 
@@ -220,46 +220,16 @@
                             <!-- Header -->
                             <HBox spacing="8" alignment="CENTER_LEFT">
                                 <Label text="Connected Devices" styleClass="profile-card-title" HBox.hgrow="ALWAYS"/>
-                                <Label text="3 devices" styleClass="profile-devices-badge"/>
+                                <Label text="0 devices" styleClass="profile-devices-badge"/>
                             </HBox>
                             
-                            <!-- Devices List -->
-                            <VBox spacing="12">
-                                <!-- iPhone -->
-                                <HBox styleClass="profile-device-item" alignment="CENTER_LEFT">
-                                    <padding>
-                                        <Insets top="12" right="12" bottom="12" left="12"/>
-                                    </padding>
-                                    <VBox spacing="4" HBox.hgrow="ALWAYS">
-                                        <Label text="iPhone 13 Pro" styleClass="profile-device-name"/>
-                                        <Label text="Mobile • Active now" styleClass="profile-device-info"/>
-                                    </VBox>
-                                    <Button text="Remove" styleClass="profile-device-remove-btn"/>
-                                </HBox>
-                                
-                                <!-- MacBook -->
-                                <HBox styleClass="profile-device-item" alignment="CENTER_LEFT">
-                                    <padding>
-                                        <Insets top="12" right="12" bottom="12" left="12"/>
-                                    </padding>
-                                    <VBox spacing="4" HBox.hgrow="ALWAYS">
-                                        <Label text="MacBook Pro" styleClass="profile-device-name"/>
-                                        <Label text="Desktop • 2 hours ago" styleClass="profile-device-info"/>
-                                    </VBox>
-                                    <Button text="Remove" styleClass="profile-device-remove-btn"/>
-                                </HBox>
-                                
-                                <!-- iPad -->
-                                <HBox styleClass="profile-device-item" alignment="CENTER_LEFT">
-                                    <padding>
-                                        <Insets top="12" right="12" bottom="12" left="12"/>
-                                    </padding>
-                                    <VBox spacing="4" HBox.hgrow="ALWAYS">
-                                        <Label text="iPad Air" styleClass="profile-device-name"/>
-                                        <Label text="Tablet • 1 day ago" styleClass="profile-device-info"/>
-                                    </VBox>
-                                    <Button text="Remove" styleClass="profile-device-remove-btn"/>
-                                </HBox>
+                            <!-- Placeholder Message -->
+                            <VBox spacing="12" alignment="CENTER">
+                                <padding>
+                                    <Insets top="24" right="24" bottom="24" left="24"/>
+                                </padding>
+                                <FontAwesomeIconView glyphName="MOBILE_PHONE" styleClass="profile-contact-icon" size="48" style="-fx-fill: #9ca3af;"/>
+                                <Label text="No connected devices" style="-fx-text-fill: #9ca3af; -fx-font-size: 14px;"/>
                             </VBox>
                         </VBox>
                     </VBox>

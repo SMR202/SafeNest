@@ -1,8 +1,14 @@
 package com.example.controller;
 
+import com.example.mappers.DeviceMapper;
 import com.example.model.Device;
+import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.model.Home;
+import com.safenest.model.enums.DeviceStatus;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -39,6 +45,14 @@ public class DevicesController {
     @FXML
     private GridPane devicesGrid;
 
+    // Stat labels
+    @FXML
+    private Label totalDevicesLabel;
+    @FXML
+    private Label onlineDevicesLabel;
+    @FXML
+    private Label offlineDevicesLabel;
+
     private List<Device> allDevices = new ArrayList<>();
     private String currentFilter = "all";
 
@@ -49,30 +63,76 @@ public class DevicesController {
         // Initialize sidebar
         if (sidebarController != null) {
             sidebarController.setActivePage("devices");
-            // Load current security mode from manager
             String currentMode = SecurityModeManager.getInstance().getCurrentMode();
             sidebarController.setSecurityMode(currentMode);
         }
 
-        initializeDevices();
-        populateDevices();
+        // Load devices from database
+        loadDevicesFromDatabase();
     }
 
-    private void initializeDevices() {
-        allDevices.add(new Device("1", "Front Door Camera", "camera", "Entrance", "online", true, null, "2 min ago"));
-        allDevices.add(new Device("2", "Backyard Camera", "camera", "Garden", "online", true, null, "5 min ago"));
-        allDevices
-                .add(new Device("3", "Living Room Camera", "camera", "Interior", "online", false, null, "1 hour ago"));
-        allDevices.add(new Device("4", "Driveway Camera", "camera", "Exterior", "online", true, null, "1 min ago"));
-        allDevices.add(new Device("5", "Front Door Sensor", "door", "Entrance", "online", true, 85, "3 min ago"));
-        allDevices.add(new Device("6", "Back Door Sensor", "door", "Kitchen", "online", true, 92, "10 min ago"));
-        allDevices
-                .add(new Device("7", "Living Room Window", "window", "Living Room", "online", true, 78, "15 min ago"));
-        allDevices.add(new Device("8", "Bedroom Window", "window", "Bedroom", "online", true, 65, "5 min ago"));
-        allDevices.add(new Device("9", "Front Yard Motion", "motion", "Exterior", "online", true, 95, "2 min ago"));
-        allDevices.add(new Device("10", "Garage Motion", "motion", "Garage", "online", true, 88, "30 min ago"));
-        allDevices.add(new Device("11", "Hallway Motion", "motion", "Interior", "offline", false, 12, "2 days ago"));
-        allDevices.add(new Device("12", "Side Gate Sensor", "door", "Exterior", "online", true, 71, "1 hour ago"));
+    /**
+     * Loads devices from database in background thread.
+     */
+    private void loadDevicesFromDatabase() {
+        Task<List<Device>> loadTask = new Task<>() {
+            @Override
+            protected List<Device> call() throws Exception {
+                ApplicationContext ctx = ApplicationContext.getInstance();
+                Home currentHome = ctx.getCurrentHome();
+
+                if (currentHome == null) {
+                    System.err.println("⚠️ No home loaded!");
+                    return new ArrayList<>();
+                }
+
+                // Load devices from database and convert to frontend model
+                List<com.safenest.model.Device> backendDevices = ctx.getDeviceDAO()
+                        .findByHomeId(currentHome.getHomeId());
+                List<Device> frontendDevices = new ArrayList<>();
+
+                for (com.safenest.model.Device backendDevice : backendDevices) {
+                    frontendDevices.add(DeviceMapper.toFrontendDevice(backendDevice));
+                }
+
+                return frontendDevices;
+            }
+
+            @Override
+            protected void succeeded() {
+                allDevices = getValue();
+                System.out.println("✅ Loaded " + allDevices.size() + " devices from database");
+                updateStats();
+                populateDevices();
+            }
+
+            @Override
+            protected void failed() {
+                System.err.println("❌ Failed to load devices: " + getException().getMessage());
+                getException().printStackTrace();
+                // Show empty state or error message
+                allDevices = new ArrayList<>();
+                populateDevices();
+            }
+        };
+
+        new Thread(loadTask).start();
+    }
+
+    /**
+     * Updates stat labels based on current device list.
+     */
+    private void updateStats() {
+        int total = allDevices.size();
+        int online = (int) allDevices.stream().filter(d -> "online".equals(d.getStatus())).count();
+        int offline = total - online;
+
+        if (totalDevicesLabel != null)
+            totalDevicesLabel.setText(String.valueOf(total));
+        if (onlineDevicesLabel != null)
+            onlineDevicesLabel.setText(String.valueOf(online));
+        if (offlineDevicesLabel != null)
+            offlineDevicesLabel.setText(String.valueOf(offline));
     }
 
     private void populateDevices() {
@@ -217,8 +277,29 @@ public class DevicesController {
         toggleSwitch.setMinHeight(24);
         toggleSwitch.setPrefHeight(24);
         toggleSwitch.setOnAction(e -> {
-            device.setEnabled(toggleSwitch.isSelected());
-            System.out.println("Device " + device.getName() + " enabled: " + device.isEnabled());
+            boolean newEnabledState = toggleSwitch.isSelected();
+            device.setEnabled(newEnabledState);
+
+            // Update device status in the frontend model
+            String newStatus = newEnabledState ? "online" : "offline";
+            device.setStatus(newStatus);
+
+            System.out.println(
+                    "Device " + device.getName() + " enabled: " + device.isEnabled() + " status: " + newStatus);
+
+            // Update UI immediately
+            statusBadge.setText(newStatus);
+            statusBadge.getStyleClass().clear();
+            statusBadge.getStyleClass().addAll("status-badge",
+                    newEnabledState ? "status-badge-online" : "status-badge-offline");
+            statusIcon.getStyleClass().clear();
+            statusIcon.getStyleClass().add(newEnabledState ? "status-icon-online" : "status-icon-offline");
+
+            // Update stats
+            updateStats();
+
+            // Persist to database in background
+            updateDeviceStatusInDatabase(device, newEnabledState);
         });
 
         toggleRow.getChildren().addAll(toggleLabel, toggleSpacer, toggleSwitch); // Last active
@@ -302,6 +383,51 @@ public class DevicesController {
 
         populateDevices();
         System.out.println("Filter changed to: " + filter);
+    }
+
+    /**
+     * Updates device status in database when toggle is changed.
+     */
+    private void updateDeviceStatusInDatabase(Device frontendDevice, boolean enabled) {
+        Task<Void> updateTask = new Task<>() {
+            @Override
+            protected Void call() throws Exception {
+                ApplicationContext ctx = ApplicationContext.getInstance();
+                Home currentHome = ctx.getCurrentHome();
+
+                if (currentHome == null) {
+                    System.err.println("\u26a0\ufe0f No home loaded!");
+                    return null;
+                }
+
+                // Convert frontend device to backend device
+                com.safenest.model.Device backendDevice = DeviceMapper.toBackendDevice(frontendDevice,
+                        currentHome.getHomeId());
+
+                // Update status based on enabled state
+                backendDevice.setStatus(enabled ? DeviceStatus.ONLINE : DeviceStatus.OFFLINE);
+
+                // Update in database
+                boolean success = ctx.getDeviceDAO().update(backendDevice);
+
+                if (success) {
+                    System.out.println("\u2705 Device status updated in database: " + frontendDevice.getName() + " -> "
+                            + (enabled ? "ONLINE" : "OFFLINE"));
+                } else {
+                    System.err.println("\u274c Failed to update device status in database");
+                }
+
+                return null;
+            }
+
+            @Override
+            protected void failed() {
+                System.err.println("\u274c Error updating device status: " + getException().getMessage());
+                getException().printStackTrace();
+            }
+        };
+
+        new Thread(updateTask).start();
     }
 
     // Navigation handlers

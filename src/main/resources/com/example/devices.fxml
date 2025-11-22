@@ -55,7 +55,7 @@
                     <HBox alignment="CENTER_LEFT" spacing="16">
                         <VBox spacing="4" HBox.hgrow="ALWAYS">
                             <Label text="Total Devices" styleClass="stat-label"/>
-                            <Label text="12" styleClass="stat-value"/>
+                            <Label fx:id="totalDevicesLabel" text="12" styleClass="stat-value"/>
                         </VBox>
                         <StackPane styleClass="stat-icon-box, stat-icon-blue">
                             <FontAwesomeIconView glyphName="MICROCHIP" styleClass="stat-icon-fa" size="20"/>
@@ -71,7 +71,7 @@
                     <HBox alignment="CENTER_LEFT" spacing="16">
                         <VBox spacing="4" HBox.hgrow="ALWAYS">
                             <Label text="Online" styleClass="stat-label"/>
-                            <Label text="11" styleClass="stat-value"/>
+                            <Label fx:id="onlineDevicesLabel" text="11" styleClass="stat-value"/>
                         </VBox>
                         <StackPane styleClass="stat-icon-box, stat-icon-green">
                             <FontAwesomeIconView glyphName="CHECK_CIRCLE" styleClass="stat-icon-fa" size="20"/>
@@ -87,7 +87,7 @@
                     <HBox alignment="CENTER_LEFT" spacing="16">
                         <VBox spacing="4" HBox.hgrow="ALWAYS">
                             <Label text="Offline" styleClass="stat-label"/>
-                            <Label text="1" styleClass="stat-value"/>
+                            <Label fx:id="offlineDevicesLabel" text="1" styleClass="stat-value"/>
                         </VBox>
                         <StackPane styleClass="stat-icon-box, stat-icon-red">
                             <FontAwesomeIconView glyphName="TIMES_CIRCLE" styleClass="stat-icon-fa" size="20"/>

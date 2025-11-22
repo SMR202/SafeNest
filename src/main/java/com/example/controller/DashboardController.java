@@ -1,7 +1,15 @@
 package com.example.controller;
 
+import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.model.Home;
+import com.safenest.model.User;
+import com.safenest.model.enums.AlertStatus;
+import com.safenest.model.enums.DeviceStatus;
+import com.safenest.model.enums.SystemMode;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
@@ -49,6 +57,11 @@ public class DashboardController {
     @FXML
     private VBox alertsContainer;
 
+    // Stat labels (added via lookup)
+    private Label activeDevicesLabel;
+    private Label activeAlertsLabel;
+    private Label eventsTodayLabel;
+
     private List<Alert> alerts = new ArrayList<>();
 
     @FXML
@@ -58,20 +71,107 @@ public class DashboardController {
         // Initialize sidebar
         if (sidebarController != null) {
             sidebarController.setActivePage("dashboard");
-            // Load current security mode from manager
-            String currentMode = SecurityModeManager.getInstance().getCurrentMode();
-            sidebarController.setSecurityMode(currentMode);
-            updateSecurityMode(currentMode);
         }
 
-        // Initialize alerts data
-        initializeAlerts();
-
-        // Populate alerts
-        populateAlerts();
+        // Load stat labels from FXML (using lookup after scene is rendered)
+        Platform.runLater(() -> {
+            findStatLabels();
+            loadDashboardData();
+        });
 
         // Load camera images
         loadCameraImages();
+    }
+
+    /**
+     * Find stat labels in the FXML scene using lookup.
+     */
+    private void findStatLabels() {
+        try {
+            // Find stat value labels by traversing the scene
+            VBox root = (VBox) modeDisarmedBtn.getScene().getRoot();
+            List<Label> statValues = new ArrayList<>();
+            findStatValueLabels(root, statValues);
+
+            if (statValues.size() >= 3) {
+                activeDevicesLabel = statValues.get(0);
+                activeAlertsLabel = statValues.get(1);
+                eventsTodayLabel = statValues.get(2);
+            }
+        } catch (Exception e) {
+            System.err.println("Could not find stat labels: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Recursively find all labels with "stat-value" style class.
+     */
+    private void findStatValueLabels(javafx.scene.Parent parent, List<Label> results) {
+        for (javafx.scene.Node node : parent.getChildrenUnmodifiable()) {
+            if (node instanceof Label) {
+                Label label = (Label) node;
+                if (label.getStyleClass().contains("stat-value")) {
+                    results.add(label);
+                }
+            }
+            if (node instanceof javafx.scene.Parent) {
+                findStatValueLabels((javafx.scene.Parent) node, results);
+            }
+        }
+    }
+
+    /**
+     * Load dashboard data from backend in background thread.
+     */
+    private void loadDashboardData() {
+        Task<DashboardData> loadTask = new Task<>() {
+            @Override
+            protected DashboardData call() throws Exception {
+                ApplicationContext ctx = ApplicationContext.getInstance();
+                User currentUser = ctx.getCurrentUser();
+                Home currentHome = ctx.getCurrentHome();
+
+                if (currentUser == null || currentHome == null) {
+                    System.err.println("⚠️ No user or home loaded!");
+                    return new DashboardData(0, 0, 0);
+                }
+
+                int homeId = currentHome.getHomeId();
+
+                // Load active devices count
+                int activeDevices = (int) ctx.getDeviceDAO().findByHomeId(homeId).stream()
+                        .filter(d -> d.getStatus() == DeviceStatus.ONLINE)
+                        .count();
+
+                // Load active alerts count (simplified - get all and filter)
+                int activeAlerts = (int) ctx.getAlertDAO().findAll().stream()
+                        .filter(a -> a.getStatus() == AlertStatus.PENDING || a.getStatus() == AlertStatus.ESCALATED)
+                        .count();
+
+                // Load events today count (simplified - get all)
+                int eventsToday = ctx.getEventDAO().findAll().size();
+
+                // Load current security mode from database
+                String securityMode = currentHome.getSystemMode().toString().toLowerCase();
+
+                return new DashboardData(activeDevices, activeAlerts, eventsToday, securityMode);
+            }
+
+            @Override
+            protected void succeeded() {
+                DashboardData data = getValue();
+                updateDashboardUI(data);
+            }
+
+            @Override
+            protected void failed() {
+                Throwable e = getException();
+                System.err.println("❌ Failed to load dashboard data: " + e.getMessage());
+                e.printStackTrace();
+            }
+        };
+
+        new Thread(loadTask).start();
     }
 
     private void loadCameraImages() {
@@ -100,6 +200,38 @@ public class DashboardController {
                 }
             }
         }
+    }
+
+    /**
+     * Updates the dashboard UI with loaded data.
+     */
+    private void updateDashboardUI(DashboardData data) {
+        // Update stat labels
+        if (activeDevicesLabel != null) {
+            activeDevicesLabel.setText(String.valueOf(data.activeDevices));
+        }
+        if (activeAlertsLabel != null) {
+            activeAlertsLabel.setText(String.valueOf(data.activeAlerts));
+        }
+        if (eventsTodayLabel != null) {
+            eventsTodayLabel.setText(String.valueOf(data.eventsToday));
+        }
+
+        // Update security mode
+        if (data.securityMode != null) {
+            updateSecurityMode(data.securityMode);
+            if (sidebarController != null) {
+                sidebarController.setSecurityMode(data.securityMode);
+            }
+            SecurityModeManager.getInstance().setCurrentMode(data.securityMode);
+        }
+
+        // Load alerts (keeping hardcoded for now, will integrate in step 6)
+        initializeAlerts();
+        populateAlerts();
+
+        System.out.println("✅ Dashboard data loaded: " + data.activeDevices + " devices, " +
+                data.activeAlerts + " alerts, " + data.eventsToday + " events");
     }
 
     private void initializeAlerts() {
@@ -165,32 +297,56 @@ public class DashboardController {
     // Security Mode Handlers
     @FXML
     private void handleModeDisarmed() {
-        String mode = "disarmed";
-        updateSecurityMode(mode);
-        if (sidebarController != null) {
-            sidebarController.setSecurityMode(mode);
-        }
-        SecurityModeManager.getInstance().setCurrentMode(mode);
+        updateAndPersistSecurityMode("disarmed", SystemMode.DISARMED);
     }
 
     @FXML
     private void handleModeArmedHome() {
-        String mode = "home";
-        updateSecurityMode(mode);
-        if (sidebarController != null) {
-            sidebarController.setSecurityMode(mode);
-        }
-        SecurityModeManager.getInstance().setCurrentMode(mode);
+        updateAndPersistSecurityMode("home", SystemMode.HOME);
     }
 
     @FXML
     private void handleModeArmedAway() {
-        String mode = "away";
-        updateSecurityMode(mode);
+        updateAndPersistSecurityMode("away", SystemMode.AWAY);
+    }
+
+    /**
+     * Updates security mode in UI and persists to database.
+     */
+    private void updateAndPersistSecurityMode(String displayMode, SystemMode dbMode) {
+        // Update UI immediately
+        updateSecurityMode(displayMode);
         if (sidebarController != null) {
-            sidebarController.setSecurityMode(mode);
+            sidebarController.setSecurityMode(displayMode);
         }
-        SecurityModeManager.getInstance().setCurrentMode(mode);
+        SecurityModeManager.getInstance().setCurrentMode(displayMode);
+
+        // Persist to database in background
+        Task<Void> updateTask = new Task<>() {
+            @Override
+            protected Void call() throws Exception {
+                ApplicationContext ctx = ApplicationContext.getInstance();
+                Home currentHome = ctx.getCurrentHome();
+
+                if (currentHome != null) {
+                    currentHome.setSystemMode(dbMode);
+                    boolean success = ctx.getHomeDAO().update(currentHome);
+                    if (success) {
+                        System.out.println("✅ Security mode updated in database: " + dbMode);
+                    } else {
+                        System.err.println("❌ Failed to update security mode in database");
+                    }
+                }
+                return null;
+            }
+
+            @Override
+            protected void failed() {
+                System.err.println("❌ Error updating security mode: " + getException().getMessage());
+            }
+        };
+
+        new Thread(updateTask).start();
     }
 
     private void updateSecurityMode(String mode) {
@@ -241,6 +397,25 @@ public class DashboardController {
             this.location = location;
             this.severity = severity;
             this.timestamp = timestamp;
+        }
+    }
+
+    // Dashboard data holder
+    private static class DashboardData {
+        int activeDevices;
+        int activeAlerts;
+        int eventsToday;
+        String securityMode;
+
+        DashboardData(int activeDevices, int activeAlerts, int eventsToday) {
+            this(activeDevices, activeAlerts, eventsToday, null);
+        }
+
+        DashboardData(int activeDevices, int activeAlerts, int eventsToday, String securityMode) {
+            this.activeDevices = activeDevices;
+            this.activeAlerts = activeAlerts;
+            this.eventsToday = eventsToday;
+            this.securityMode = securityMode;
         }
     }
 }

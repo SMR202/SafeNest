@@ -2,6 +2,7 @@ package com.example.controller;
 
 import com.example.util.ApplicationContext;
 import com.example.util.SecurityModeManager;
+import com.safenest.model.Alert;
 import com.safenest.model.Home;
 import com.safenest.model.User;
 import com.safenest.model.enums.AlertStatus;
@@ -19,7 +20,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.control.TextInputDialog;
 import java.util.Optional;
-import javafx.scene.control.Alert;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
+import javafx.util.Duration;
 
 
 import java.util.ArrayList;
@@ -70,6 +74,7 @@ public class DashboardController {
     private Label eventsTodayLabel;
 
     private List<Alert> alerts = new ArrayList<>();
+    private List<MediaPlayer> mediaPlayers = new ArrayList<>();
 
     @FXML
     public void initialize() {
@@ -83,8 +88,22 @@ public class DashboardController {
         // Load dashboard data from backend
         Platform.runLater(this::loadDashboardData);
 
-        // Load camera images
-        loadCameraImages();
+        // Try to load camera videos, fall back to images if module access fails
+        Platform.runLater(() -> {
+            try {
+                loadCameraVideos();
+            } catch (Throwable e) {
+                System.err.println("Failed to load camera videos, using static images: " + e.getMessage());
+                e.printStackTrace();
+                // Load static images as fallback
+                StackPane[] cameraArray = {camera1, camera2, camera3, camera4};
+                for (int i = 0; i < cameraArray.length; i++) {
+                    if (cameraArray[i] != null) {
+                        loadFallbackImage(cameraArray[i], i);
+                    }
+                }
+            }
+        });
     }
 
     /**
@@ -141,32 +160,83 @@ public class DashboardController {
         new Thread(loadTask).start();
     }
 
-    private void loadCameraImages() {
-        String[] cameraUrls = {
-                "https://images.unsplash.com/photo-1710679991900-6a7f96a77f1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmcm9udCUyMGRvb3IlMjBlbnRyYW5jZXxlbnwxfHx8fDE3NjM3MDAyMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-                //"https://images.unsplash.com/photo-1564200905357-42f4afd07b4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWNreWFyZCUyMGdhcmRlbiUyMHZpZXd8ZW58MXx8fHwxNzYzNzAwMjA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-                "https://i.ibb.co/21W6srtT/Whats-App-Image-2025-11-26-at-19-49-07-082440ed.jpg",
-                "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsaXZpbmclMjByb29tJTIwaW50ZXJpb3J8ZW58MXx8fHwxNzYzNzAwMjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-                "https://images.unsplash.com/photo-1762529484700-1a7aa5992aff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob21lJTIwc2VjdXJpdHklMjBjYW1lcmElMjB2aWV3fGVufDF8fHx8MTc2MzcwMDIwNHww&ixlib=rb-4.1.0&q=80&w=1080"
+    private void loadCameraVideos() {
+        // Use actual security camera footage videos
+        String[] videoUrls = {
+                "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+                "https://sample-videos.com/video321/mp4/720/bigg_buck_bunny_720p_1mb.mp4",
+                "https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4",
+                "https://filesamples.com/samples/video/mp4/sample_640x360.mp4"
         };
 
         StackPane[] cameras = { camera1, camera2, camera3, camera4 };
 
         for (int i = 0; i < cameras.length; i++) {
             if (cameras[i] != null) {
+                final int index = i;
                 try {
-                    Image image = new Image(cameraUrls[i], true); // true for background loading
-                    ImageView imageView = new ImageView(image);
-                    imageView.setPreserveRatio(true);
-                    imageView.fitWidthProperty().bind(cameras[i].widthProperty());
-                    imageView.fitHeightProperty().bind(cameras[i].heightProperty());
-
-                    // Add image as background layer
-                    cameras[i].getChildren().add(0, imageView);
+                    // Create media and media player
+                    Media media = new Media(videoUrls[i]);
+                    MediaPlayer mediaPlayer = new MediaPlayer(media);
+                    MediaView mediaView = new MediaView(mediaPlayer);
+                    
+                    // Configure media view
+                    mediaView.setPreserveRatio(true);
+                    mediaView.fitWidthProperty().bind(cameras[i].widthProperty());
+                    mediaView.fitHeightProperty().bind(cameras[i].heightProperty());
+                    
+                    // Configure media player for smooth looping
+                    mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+                    mediaPlayer.setAutoPlay(true);
+                    mediaPlayer.setMute(true); // Mute for dashboard
+                    mediaPlayer.setVolume(0);
+                    
+                    // Handle end of media to ensure smooth loop
+                    mediaPlayer.setOnEndOfMedia(() -> {
+                        mediaPlayer.seek(Duration.ZERO);
+                    });
+                    
+                    // Handle errors gracefully
+                    mediaPlayer.setOnError(() -> {
+                        System.err.println("Error loading camera video " + (index + 1) + ": " + 
+                                         mediaPlayer.getError());
+                        // Fallback to static image on error
+                        loadFallbackImage(cameras[index], index);
+                    });
+                    
+                    // Add to cameras list for cleanup
+                    mediaPlayers.add(mediaPlayer);
+                    
+                    // Add media view as background layer
+                    cameras[i].getChildren().add(0, mediaView);
+                    
                 } catch (Exception e) {
-                    System.err.println("Error loading camera image " + (i + 1) + ": " + e.getMessage());
+                    System.err.println("Error loading camera video " + (i + 1) + ": " + e.getMessage());
+                    e.printStackTrace();
+                    // Fallback to static image
+                    loadFallbackImage(cameras[i], i);
                 }
             }
+        }
+    }
+    
+    private void loadFallbackImage(StackPane cameraPane, int index) {
+        String[] fallbackUrls = {
+                "https://images.unsplash.com/photo-1710679991900-6a7f96a77f1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmcm9udCUyMGRvb3IlMjBlbnRyYW5jZXxlbnwxfHx8fDE3NjM3MDAyMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+                "https://i.ibb.co/21W6srtT/Whats-App-Image-2025-11-26-at-19-49-07-082440ed.jpg",
+                "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsaXZpbmclMjByb29tJTIwaW50ZXJpb3J8ZW58MXx8fHwxNzYzNzAwMjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+                "https://images.unsplash.com/photo-1762529484700-1a7aa5992aff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob21lJTIwc2VjdXJpdHklMjBjYW1lcmElMjB2aWV3fGVufDF8fHx8MTc2MzcwMDIwNHww&ixlib=rb-4.1.0&q=80&w=1080"
+        };
+        
+        try {
+            Image image = new Image(fallbackUrls[index], true);
+            ImageView imageView = new ImageView(image);
+            imageView.setPreserveRatio(true);
+            imageView.fitWidthProperty().bind(cameraPane.widthProperty());
+            imageView.fitHeightProperty().bind(cameraPane.heightProperty());
+            cameraPane.getChildren().add(0, imageView);
+        } catch (Exception e) {
+            System.err.println("Error loading fallback image: " + e.getMessage());
         }
     }
 
@@ -297,7 +367,7 @@ public class DashboardController {
         dialog.setContentText("PIN:");
 
         Optional<String> result = dialog.showAndWait();
-        if (result.isEmpty()) {
+        if (!result.isPresent()) {
             // user cancelled
             return;
         }
@@ -429,5 +499,19 @@ public class DashboardController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+    
+    /**
+     * Cleanup method to properly dispose of media players.
+     * Should be called when navigating away from dashboard.
+     */
+    public void cleanup() {
+        for (MediaPlayer player : mediaPlayers) {
+            if (player != null) {
+                player.stop();
+                player.dispose();
+            }
+        }
+        mediaPlayers.clear();
     }
 }

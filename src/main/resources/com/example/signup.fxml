@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.SignupController"
+      prefHeight="800" prefWidth="1400" styleClass="root">
+    
+    <!-- Left Side - Branding -->
+    <VBox styleClass="left-panel" HBox.hgrow="ALWAYS" prefWidth="700">
+        <padding>
+            <Insets top="60" right="60" bottom="60" left="60"/>
+        </padding>
+        
+        <VBox spacing="0" VBox.vgrow="NEVER">
+            <!-- Logo and Brand -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <StackPane styleClass="shield-icon">
+                    <FontAwesomeIconView glyphName="SHIELD" styleClass="icon-fa" size="36"/>
+                </StackPane>
+                <Label text="SafeNest" styleClass="brand-title"/>
+            </HBox>
+            
+            <!-- Hero Text -->
+            <VBox spacing="20" VBox.vgrow="NEVER">
+                <padding>
+                    <Insets top="60" bottom="30"/>
+                </padding>
+                <Label text="Join SecureHome Today" 
+                       styleClass="hero-title" wrapText="true" maxWidth="600"/>
+                <Label text="Create your account and start protecting your home with our advanced security platform." 
+                       styleClass="hero-subtitle" wrapText="true" maxWidth="550"/>
+            </VBox>
+        </VBox>
+        
+        <!-- Feature Cards -->
+        <VBox spacing="30" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="200"/>
+            </padding>
+            
+            <!-- Feature 1 -->
+            <HBox spacing="20" alignment="TOP_LEFT">
+                <StackPane styleClass="feature-icon-box">
+                    <FontAwesomeIconView glyphName="SHIELD" styleClass="feature-icon-fa" size="24"/>
+                </StackPane>
+                <VBox spacing="5">
+                    <Label text="Enterprise Security" styleClass="feature-title"/>
+                    <Label text="Bank-grade encryption for your data" styleClass="feature-subtitle"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Feature 2 -->
+            <HBox spacing="20" alignment="TOP_LEFT">
+                <StackPane styleClass="feature-icon-box">
+                    <FontAwesomeIconView glyphName="USERS" styleClass="feature-icon-fa" size="24"/>
+                </StackPane>
+                <VBox spacing="5">
+                    <Label text="Family Management" styleClass="feature-title"/>
+                    <Label text="Add and manage multiple users" styleClass="feature-subtitle"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+    
+    <!-- Right Side - Signup Form -->
+    <VBox styleClass="right-panel" HBox.hgrow="ALWAYS" prefWidth="700" alignment="CENTER">
+        <padding>
+            <Insets top="40" right="60" bottom="40" left="60"/>
+        </padding>
+        
+        <VBox spacing="0" maxWidth="450" alignment="CENTER">
+            <!-- Header -->
+            <VBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Create your account" styleClass="form-title"/>
+                <Label text="Get started with SecureHome in minutes" styleClass="form-subtitle"/>
+            </VBox>
+            
+            <!-- Form -->
+            <VBox spacing="20" styleClass="form-container">
+                <padding>
+                    <Insets top="30"/>
+                </padding>
+                
+                <!-- Full Name Field -->
+                <VBox spacing="8">
+                    <Label text="Full Name" styleClass="field-label"/>
+                    <StackPane styleClass="input-wrapper">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <padding>
+                                <Insets left="15" right="15"/>
+                            </padding>
+                            <FontAwesomeIconView glyphName="USER" styleClass="input-icon-fa" size="18"/>
+                            <TextField fx:id="fullNameField" 
+                                     promptText="Enter your full name" 
+                                     styleClass="custom-textfield"
+                                     HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </StackPane>
+                </VBox>
+                
+                <!-- Email Field -->
+                <VBox spacing="8">
+                    <Label text="Email address" styleClass="field-label"/>
+                    <StackPane styleClass="input-wrapper">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <padding>
+                                <Insets left="15" right="15"/>
+                            </padding>
+                            <FontAwesomeIconView glyphName="ENVELOPE" styleClass="input-icon-fa" size="18"/>
+                            <TextField fx:id="emailField" 
+                                     promptText="Enter your email" 
+                                     styleClass="custom-textfield"
+                                     HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </StackPane>
+                </VBox>
+                
+                <!-- Phone Number Field -->
+                <VBox spacing="8">
+                    <Label text="Phone Number (Optional)" styleClass="field-label"/>
+                    <StackPane styleClass="input-wrapper">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <padding>
+                                <Insets left="15" right="15"/>
+                            </padding>
+                            <FontAwesomeIconView glyphName="PHONE" styleClass="input-icon-fa" size="18"/>
+                            <TextField fx:id="phoneField" 
+                                     promptText="Enter your phone number" 
+                                     styleClass="custom-textfield"
+                                     HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </StackPane>
+                </VBox>
+                
+                <!-- Password Field -->
+                <VBox spacing="8">
+                    <Label text="Password" styleClass="field-label"/>
+                    <StackPane styleClass="input-wrapper">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <padding>
+                                <Insets left="15" right="15"/>
+                            </padding>
+                            <FontAwesomeIconView glyphName="LOCK" styleClass="input-icon-fa" size="18"/>
+                            <PasswordField fx:id="passwordField" 
+                                         promptText="Create a strong password" 
+                                         styleClass="custom-textfield"
+                                         HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="togglePasswordBtn" 
+                                  styleClass="toggle-password-btn"
+                                  onAction="#togglePasswordVisibility">
+                                <graphic>
+                                    <FontAwesomeIconView glyphName="EYE" styleClass="toggle-icon-fa" size="18"/>
+                                </graphic>
+                            </Button>
+                        </HBox>
+                    </StackPane>
+                </VBox>
+                
+                <!-- Confirm Password Field -->
+                <VBox spacing="8">
+                    <Label text="Confirm Password" styleClass="field-label"/>
+                    <StackPane styleClass="input-wrapper">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <padding>
+                                <Insets left="15" right="15"/>
+                            </padding>
+                            <FontAwesomeIconView glyphName="LOCK" styleClass="input-icon-fa" size="18"/>
+                            <PasswordField fx:id="confirmPasswordField" 
+                                         promptText="Confirm your password" 
+                                         styleClass="custom-textfield"
+                                         HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </StackPane>
+                </VBox>
+                
+                <!-- Terms & Conditions -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <CheckBox fx:id="termsCheckbox" 
+                            styleClass="remember-checkbox"/>
+                    <Label text="I agree to the " styleClass="terms-text" wrapText="true" maxWidth="350"/>
+                    <Hyperlink text="Terms &amp; Conditions" 
+                             styleClass="terms-link"
+                             onAction="#handleTermsClick"/>
+                </HBox>
+                
+                <!-- Sign Up Button -->
+                <Button text="Create Account" 
+                       styleClass="sign-in-btn"
+                       onAction="#handleSignUp"
+                       maxWidth="Infinity"/>
+                
+                <!-- Sign In Link -->
+                <HBox spacing="5" alignment="CENTER">
+                    <padding>
+                        <Insets top="10"/>
+                    </padding>
+                    <Label text="Already have an account?" styleClass="signup-text"/>
+                    <Hyperlink text="Sign in" 
+                             styleClass="signup-link"
+                             onAction="#handleSignIn"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </VBox>
+</HBox>

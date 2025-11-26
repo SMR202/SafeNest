@@ -1,0 +1,2315 @@
+/* Poppins Font - Add font files to resources folder */
+@font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-Regular.ttf');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-Medium.ttf');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-SemiBold.ttf');
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-Bold.ttf');
+    font-weight: 700;
+}
+
+/* Root and Base Styles */
+.root {
+    -fx-background-color: #f8fafc;
+    -fx-font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* Left Panel - Branding */
+.left-panel {
+    -fx-background-color: linear-gradient(to bottom right, #2563eb, #1e40af, #4338ca);
+    -fx-padding: 60px;
+}
+
+.shield-icon {
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+}
+
+.icon-fa {
+    -fx-fill: white;
+}
+
+.icon-emoji {
+    -fx-font-size: 32px;
+    -fx-fill: white;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+}
+
+.hero-title {
+    -fx-text-fill: white;
+    -fx-font-size: 42px;
+    -fx-font-weight: 700;
+    -fx-line-spacing: 5px;
+}
+
+.hero-subtitle {
+    -fx-text-fill: #bfdbfe;
+    -fx-font-size: 18px;
+    -fx-line-spacing: 3px;
+}
+
+/* Feature Cards */
+.feature-icon-box {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-background-radius: 12px;
+    -fx-min-width: 50px;
+    -fx-min-height: 50px;
+    -fx-max-width: 50px;
+    -fx-max-height: 50px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+}
+
+.feature-icon {
+    -fx-font-size: 24px;
+    -fx-fill: white;
+}
+
+.feature-icon-fa {
+    -fx-fill: white;
+}
+
+.feature-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+}
+
+.feature-subtitle {
+    -fx-text-fill: #bfdbfe;
+    -fx-font-size: 14px;
+}
+
+/* Right Panel - Login Form */
+.right-panel {
+    -fx-background-color: white;
+}
+
+.form-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 32px;
+    -fx-font-weight: 600;
+}
+
+.form-subtitle {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 15px;
+}
+
+.form-container {
+    -fx-spacing: 25px;
+}
+
+/* Form Fields */
+.field-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.input-wrapper {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-min-height: 48px;
+    -fx-max-height: 48px;
+}
+
+.input-wrapper:focused-within {
+    -fx-border-color: #2563eb;
+    -fx-background-color: white;
+}
+
+.input-icon {
+    -fx-font-size: 18px;
+    -fx-fill: #9ca3af;
+}
+
+.input-icon-fa {
+    -fx-fill: #9ca3af;
+}
+
+.custom-textfield {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #9ca3af;
+    -fx-padding: 0;
+}
+
+.custom-textfield:focused {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* Password Toggle Button */
+.toggle-password-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 18px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.toggle-password-btn:hover {
+    -fx-text-fill: #6b7280;
+}
+
+.toggle-icon-fa {
+    -fx-fill: #9ca3af;
+}
+
+.toggle-password-btn:hover .toggle-icon-fa {
+    -fx-fill: #6b7280;
+}
+
+/* Remember Me Checkbox */
+.remember-checkbox {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.remember-checkbox .box {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.remember-checkbox:selected .box {
+    -fx-background-color: #2563eb;
+    -fx-border-color: #2563eb;
+}
+
+.remember-checkbox:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Terms & Conditions Checkbox */
+.terms-text {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.terms-link {
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 13px;
+    -fx-border-width: 0;
+    -fx-underline: true;
+    -fx-padding: 0;
+}
+
+.terms-link:hover {
+    -fx-text-fill: #1e40af;
+}
+
+/* Forgot Password Link */
+.forgot-link {
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 13px;
+    -fx-border-width: 0;
+    -fx-underline: false;
+}
+
+.forgot-link:hover {
+    -fx-text-fill: #1e40af;
+}
+
+/* Sign In Button */
+.sign-in-btn {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8px;
+    -fx-padding: 14px 24px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 8, 0, 0, 2);
+}
+
+.sign-in-btn:hover {
+    -fx-background-color: #1e40af;
+}
+
+.sign-in-btn:pressed {
+    -fx-background-color: #1e3a8a;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 6, 0, 0, 1);
+}
+
+/* Sign Up Link */
+.signup-text {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.signup-link {
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 13px;
+    -fx-border-width: 0;
+    -fx-underline: false;
+    -fx-font-weight: 600;
+}
+
+.signup-link:hover {
+    -fx-text-fill: #1e40af;
+}
+
+/* Scrollbar Styling */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #d1d5db;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #9ca3af;
+}
+
+/* ===== SPLASH SCREEN STYLES ===== */
+.splash-root {
+    -fx-background-color: linear-gradient(to bottom right, #2563eb, #1e40af, #4338ca);
+}
+
+.splash-container {
+    -fx-alignment: center;
+    -fx-spacing: 30px;
+}
+
+.logo-container {
+    -fx-min-width: 150px;
+    -fx-min-height: 150px;
+    -fx-background-radius: 75px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 20, 0, 0, 4);
+}
+
+.splash-shield-icon {
+    -fx-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 0, 2);
+}
+
+.splash-brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 56px;
+    -fx-font-weight: 700;
+    -fx-font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0, 0, 2);
+}
+
+.splash-subtitle {
+    -fx-text-fill: #bfdbfe;
+    -fx-font-size: 18px;
+    -fx-font-weight: 400;
+    -fx-font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
+.splash-progress {
+    -fx-progress-color: white;
+}
+
+.splash-progress .percentage {
+    -fx-fill: transparent;
+}
+
+/* ===== DASHBOARD STYLES ===== */
+.dashboard-root {
+    -fx-background-color: #f8fafc;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-header {
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 1 0;
+}
+
+.logo-container {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 30px;
+    -fx-padding: 14px;
+    -fx-min-width: 46px;
+    -fx-min-height: 46px;
+    -fx-max-width: 46px;
+    -fx-max-height: 46px;
+}
+
+.logo-icon {
+    -fx-fill: white;
+}
+
+.logo-text {
+    -fx-text-fill: #111827;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+
+/* User Profile Section */
+.user-profile-section {
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 1 0;
+}
+
+.user-profile-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px;
+    -fx-cursor: hand;
+}
+
+.user-profile-btn:hover {
+    -fx-background-color: #f9fafb;
+}
+
+.user-avatar {
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 20px;
+}
+
+.avatar-text {
+    -fx-text-fill: #1e40af;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.user-name {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.user-role {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+}
+
+.chevron-icon {
+    -fx-fill: #9ca3af;
+}
+
+/* Security Status Section */
+.security-status-section {
+    -fx-padding: 16px;
+}
+
+.security-status-box {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.status-disarmed {
+    -fx-background-color: #dcfce7;
+    -fx-border-color: #bbf7d0;
+}
+
+.status-disarmed .status-icon {
+    -fx-fill: #16a34a;
+}
+
+.status-disarmed .status-label,
+.status-disarmed .status-value {
+    -fx-text-fill: #15803d;
+}
+
+.status-armed-home {
+    -fx-background-color: #fef3c7;
+    -fx-border-color: #fde68a;
+}
+
+.status-armed-home .status-icon {
+    -fx-fill: #d97706;
+}
+
+.status-armed-home .status-label,
+.status-armed-home .status-value {
+    -fx-text-fill: #b45309;
+}
+
+.status-armed-away {
+    -fx-background-color: #fee2e2;
+    -fx-border-color: #fecaca;
+}
+
+.status-armed-away .status-icon {
+    -fx-fill: #dc2626;
+}
+
+.status-armed-away .status-label,
+.status-armed-away .status-value {
+    -fx-text-fill: #b91c1c;
+}
+
+.status-label {
+    -fx-font-size: 11px;
+    -fx-opacity: 0.75;
+}
+
+.status-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+/* Navigation Menu */
+.nav-menu {
+    -fx-spacing: 4px;
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 12px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.nav-btn:hover {
+    -fx-background-color: #f9fafb;
+}
+
+.nav-btn-active {
+    -fx-background-color: #eff6ff;
+}
+
+.nav-btn-active .nav-icon {
+    -fx-fill: #1e40af;
+}
+
+.nav-btn-active .nav-label {
+    -fx-text-fill: #1e40af;
+}
+
+.nav-icon {
+    -fx-fill: #6b7280;
+}
+
+.nav-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 400;
+}
+
+.nav-badge {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #374151;
+    -fx-background-radius: 10px;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.nav-btn-active .nav-badge {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+.add-device-btn {
+    -fx-border-width: 2px;
+    -fx-border-color: #d1d5db;
+    -fx-border-style: dashed;
+    -fx-border-radius: 8px;
+    -fx-margin: 16px 0 0 0;
+}
+
+/* Bottom Actions */
+.bottom-actions {
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1 0 0 0;
+    -fx-spacing: 4px;
+}
+
+.logout-btn:hover {
+    -fx-background-color: #fef2f2;
+}
+
+.logout-btn:hover .nav-icon,
+.logout-btn:hover .nav-label {
+    -fx-fill: #dc2626;
+    -fx-text-fill: #dc2626;
+}
+
+/* Main Content Area */
+.main-content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.main-content-scroll .viewport {
+    -fx-background-color: #f8fafc;
+}
+
+.main-content {
+    -fx-background-color: #f8fafc;
+    -fx-spacing: 24px;
+}
+
+/* Content Header */
+.content-header {
+    -fx-spacing: 4px;
+}
+
+.page-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 28px;
+    -fx-font-weight: 500;
+}
+
+.page-subtitle {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    -fx-hgap: 16px;
+    -fx-vgap: 16px;
+}
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0, 0, 2);
+}
+
+.stat-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.stat-value {
+    -fx-text-fill: #111827;
+    -fx-font-size: 32px;
+    -fx-font-weight: 500;
+}
+
+.stat-subtext {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.stat-icon-box {
+    -fx-min-width: 48px;
+    -fx-min-height: 48px;
+    -fx-max-width: 48px;
+    -fx-max-height: 48px;
+    -fx-background-radius: 8px;
+}
+
+.stat-icon-green {
+    -fx-background-color: #dcfce7;
+}
+
+.stat-icon-green .stat-icon-fa {
+    -fx-fill: #16a34a;
+}
+
+.stat-icon-amber {
+    -fx-background-color: #fef3c7;
+}
+
+.stat-icon-amber .stat-icon-fa {
+    -fx-fill: #d97706;
+}
+
+.stat-icon-blue {
+    -fx-background-color: #dbeafe;
+}
+
+.stat-icon-blue .stat-icon-fa {
+    -fx-fill: #2563eb;
+}
+
+/* Card Styles */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0, 0, 2);
+}
+
+.card-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 18px;
+    -fx-font-weight: 500;
+}
+
+.card-icon {
+    -fx-fill: #2563eb;
+}
+
+/* Security Modes Grid */
+.security-modes-grid {
+    -fx-hgap: 12px;
+    -fx-vgap: 12px;
+}
+
+.mode-btn {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 16px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.mode-btn:hover {
+    -fx-border-color: #d1d5db;
+}
+
+.mode-btn-active-green {
+    -fx-background-color: #dcfce7;
+    -fx-border-color: #16a34a;
+}
+
+.mode-btn-active-green .mode-icon {
+    -fx-fill: #16a34a;
+}
+
+.mode-btn-active-green .mode-label {
+    -fx-text-fill: #111827;
+}
+
+.mode-btn-active-green .mode-check-icon {
+    -fx-fill: #16a34a;
+}
+
+.mode-btn-active-amber {
+    -fx-background-color: #fef3c7;
+    -fx-border-color: #d97706;
+}
+
+.mode-btn-active-amber .mode-icon {
+    -fx-fill: #d97706;
+}
+
+.mode-btn-active-amber .mode-label {
+    -fx-text-fill: #111827;
+}
+
+.mode-btn-active-amber .mode-check-icon {
+    -fx-fill: #d97706;
+}
+
+.mode-btn-active-red {
+    -fx-background-color: #fee2e2;
+    -fx-border-color: #dc2626;
+}
+
+.mode-btn-active-red .mode-icon {
+    -fx-fill: #dc2626;
+}
+
+.mode-btn-active-red .mode-label {
+    -fx-text-fill: #111827;
+}
+
+.mode-btn-active-red .mode-check-icon {
+    -fx-fill: #dc2626;
+}
+
+.mode-icon {
+    -fx-fill: #9ca3af;
+}
+
+.mode-label {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.mode-description {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.mode-check-icon {
+    -fx-fill: transparent;
+}
+
+.mode-btn-active .mode-check-icon {
+    -fx-opacity: 1;
+}
+
+.mode-btn:not(.mode-btn-active) .mode-check-icon {
+    -fx-opacity: 0;
+}
+
+/* Camera Grid */
+.camera-grid {
+    -fx-hgap: 16px;
+    -fx-vgap: 16px;
+}
+
+.camera-item {
+    -fx-background-color: #1f2937;
+    -fx-background-radius: 12px;
+    -fx-min-height: 240px;
+    -fx-pref-height: 240px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.camera-item:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 12, 0, 0, 4);
+}
+
+.camera-content {
+    -fx-padding: 16px;
+}
+
+.camera-badges {
+    -fx-padding: 0 0 8 0;
+}
+
+.camera-badge-rec {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.camera-badge-online {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: white;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+}
+
+.camera-badge {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: #1e40af;
+    -fx-background-radius: 12px;
+    -fx-padding: 4px 12px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.camera-info {
+    -fx-background-color: transparent;
+}
+
+.camera-name {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.camera-location {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12px;
+}
+
+/* Alerts */
+.alert-item {
+    -fx-background-color: #f9fafb;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+.alert-icon-box {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-max-width: 32px;
+    -fx-max-height: 32px;
+    -fx-background-radius: 8px;
+}
+
+.alert-icon-high {
+    -fx-background-color: #fee2e2;
+}
+
+.alert-icon-high .alert-icon-fa {
+    -fx-fill: #dc2626;
+}
+
+.alert-icon-medium {
+    -fx-background-color: #fef3c7;
+}
+
+.alert-icon-medium .alert-icon-fa {
+    -fx-fill: #d97706;
+}
+
+.alert-icon-low {
+    -fx-background-color: #dbeafe;
+}
+
+.alert-icon-low .alert-icon-fa {
+    -fx-fill: #2563eb;
+}
+
+.alert-message {
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+    -fx-font-weight: 400;
+}
+
+.alert-details {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+}
+
+.alert-severity-badge {
+    -fx-background-radius: 10px;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-text-transform: capitalize;
+}
+
+.badge-high {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+}
+
+.badge-medium {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #d97706;
+}
+
+.badge-low {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #6b7280;
+}
+
+.view-all-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2563eb;
+    -fx-border-width: 0;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-padding: 4px 8px;
+}
+
+.view-all-btn:hover {
+    -fx-text-fill: #1e40af;
+}
+
+/* ===== DEVICES PAGE STYLES ===== */
+.devices-tabs {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 4px;
+    -fx-max-width: fit-content;
+}
+
+.tab-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-padding: 8px 16px;
+    -fx-border-width: 0;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.tab-btn:hover {
+    -fx-text-fill: #2563eb;
+    -fx-background-color: #f3f4f6;
+}
+
+.tab-btn-active {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: #1e40af;
+}
+
+.devices-grid {
+    -fx-hgap: 16px;
+    -fx-vgap: 16px;
+}
+
+.device-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 4, 0, 0, 1);
+}
+
+.device-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 8, 0, 0, 2);
+}
+
+.device-icon-box {
+    -fx-min-width: 48px;
+    -fx-min-height: 48px;
+    -fx-max-width: 48px;
+    -fx-max-height: 48px;
+    -fx-background-radius: 12px;
+    -fx-padding: 12px;
+}
+
+.device-icon-online {
+    -fx-background-color: #eff6ff;
+}
+
+.device-icon-online .device-icon-fa {
+    -fx-fill: #2563eb;
+}
+
+.device-icon-offline {
+    -fx-background-color: #f3f4f6;
+}
+
+.device-icon-offline .device-icon-fa {
+    -fx-fill: #9ca3af;
+}
+
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 4px;
+    -fx-cursor: hand;
+}
+
+.menu-btn:hover {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 6px;
+}
+
+.menu-icon {
+    -fx-fill: #6b7280;
+}
+
+.device-name {
+    -fx-text-fill: #111827;
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+}
+
+.device-location {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.device-info-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.device-info-value {
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.status-icon-online {
+    -fx-fill: #16a34a;
+}
+
+.status-icon-offline {
+    -fx-fill: #9ca3af;
+}
+
+.battery-icon {
+    -fx-fill: #6b7280;
+}
+
+.battery-icon-low {
+    -fx-fill: #dc2626;
+}
+
+.status-badge {
+    -fx-background-radius: 12px;
+    -fx-padding: 4px 12px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.status-badge-online {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+}
+
+.status-badge-offline {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #6b7280;
+}
+
+.device-separator {
+    -fx-background-color: #e5e7eb;
+}
+
+.device-toggle-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.device-toggle-switch {
+    -fx-background-color: #d1d5db;
+    -fx-background-radius: 12px;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-padding: 2px;
+}
+
+.device-toggle-switch:selected {
+    -fx-background-color: #2563eb;
+}
+
+.device-toggle-switch .thumb {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 2, 0, 0, 1);
+}
+
+.device-last-active {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.primary-btn {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #1e40af;
+}
+
+.primary-btn .btn-icon {
+    -fx-fill: white;
+}
+
+.primary-btn .btn-label {
+    -fx-text-fill: white;
+}
+
+.stat-icon-amber {
+    -fx-background-color: #fef3c7;
+}
+
+.stat-icon-amber .stat-icon-fa {
+    -fx-fill: #d97706;
+}
+
+/* Alerts Page Styles */
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.search-icon {
+    -fx-fill: #9ca3af;
+}
+
+.search-input {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-font-size: 14px;
+}
+
+.search-input:focused {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.alerts-container {
+    -fx-spacing: 12px;
+}
+
+.alert-card-high {
+    -fx-border-color: #fecaca;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+}
+
+.alert-card-medium {
+    -fx-border-color: #fde68a;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+}
+
+.alert-card-low {
+    -fx-border-color: #bfdbfe;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+}
+
+.alert-icon-box {
+    -fx-background-radius: 8px;
+}
+
+.alert-icon-high {
+    -fx-background-color: #fee2e2;
+}
+
+.alert-icon-medium {
+    -fx-background-color: #fef3c7;
+}
+
+.alert-icon-low {
+    -fx-background-color: #dbeafe;
+}
+
+.alert-icon-fa {
+    -fx-fill: #6b7280;
+}
+
+.alert-icon-high .alert-icon-fa {
+    -fx-fill: #dc2626;
+}
+
+.alert-icon-medium .alert-icon-fa {
+    -fx-fill: #d97706;
+}
+
+.alert-icon-low .alert-icon-fa {
+    -fx-fill: #2563eb;
+}
+
+.alert-message {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.alert-details {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 13px;
+}
+
+.alert-severity-badge {
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.badge-high {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+}
+
+.badge-medium {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #d97706;
+}
+
+.badge-low {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #2563eb;
+}
+
+.alert-btn-resolve {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.alert-btn-resolve:hover {
+    -fx-background-color: #1e40af;
+}
+
+.alert-btn-resolve .glyph-icon {
+    -fx-fill: white;
+}
+
+.alert-btn-dismiss {
+    -fx-background-color: #db3333;
+    -fx-text-fill: #dc2626;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0px;
+    -fx-border-radius: 6px;
+}
+
+.alert-btn-dismiss:hover {
+    -fx-background-color: #690000;
+}
+
+.alert-btn-dismiss .glyph-icon {
+    -fx-fill: #ffffff;
+}
+
+.text-green {
+    -fx-fill: #22c55e;
+}
+
+.secondary-btn {
+    -fx-background-color: white;
+    -fx-text-fill: #374151;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: #f9fafb;
+}
+
+.secondary-btn .btn-icon {
+    -fx-fill: #374151;
+}
+
+.secondary-btn .btn-label {
+    -fx-text-fill: #374151;
+}
+
+/* Schedules Page Styles */
+.schedules-container {
+    -fx-spacing: 16px;
+}
+
+.schedule-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 10, 0, 0, 2);
+}
+
+.schedule-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 0, 4);
+}
+
+.schedule-icon-box {
+    -fx-background-radius: 8px;
+    -fx-min-width: 48px;
+    -fx-pref-width: 48px;
+    -fx-max-width: 48px;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+}
+
+.schedule-icon-enabled {
+    -fx-background-color: #dbeafe;
+}
+
+.schedule-icon-disabled {
+    -fx-background-color: #f3f4f6;
+}
+
+.schedule-icon {
+    -fx-fill: #2563eb;
+}
+
+.schedule-icon-inactive {
+    -fx-fill: #9ca3af;
+}
+
+.schedule-name {
+    -fx-text-fill: #111827;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+}
+
+.schedule-description {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.schedule-badge {
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 10px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.schedule-badge-active {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+}
+
+.schedule-menu-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.schedule-menu-btn:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.schedule-menu-btn .glyph-icon {
+    -fx-fill: #6b7280;
+}
+
+.schedule-detail-icon {
+    -fx-fill: #9ca3af;
+}
+
+.schedule-time {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+}
+
+.schedule-day-badge {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+}
+
+.schedule-footer {
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.schedule-action-badge {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2563eb;
+    -fx-border-color: #bfdbfe;
+    -fx-border-radius: 4px;
+    -fx-border-width: 1px;
+    -fx-padding: 4px 10px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.schedule-toggle-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.stat-value-med {
+    -fx-text-fill: #111827;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+
+/* History Page Styles */
+.date-range-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.date-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 12px;
+}
+
+.date-picker:focused {
+    -fx-border-color: #2563eb;
+}
+
+.secondary-btn {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 16px;
+    -fx-cursor: hand;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: #f9fafb;
+}
+
+.secondary-btn .btn-icon {
+    -fx-fill: #6b7280;
+}
+
+.secondary-btn .btn-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.stat-icon-red {
+    -fx-background-color: #fee2e2;
+}
+
+.stat-icon-red .stat-icon-fa {
+    -fx-fill: #dc2626;
+}
+
+.timeline-container {
+    -fx-spacing: 24px;
+}
+
+.timeline-date-header {
+    -fx-text-fill: #111827;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+}
+
+.timeline-separator {
+    -fx-background-color: #e5e7eb;
+    -fx-pref-height: 1px;
+    -fx-min-height: 1px;
+    -fx-max-height: 1px;
+}
+
+.history-event-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.history-icon-box {
+    -fx-background-radius: 8px;
+    -fx-min-width: 40px;
+    -fx-pref-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+}
+
+.history-icon-high {
+    -fx-background-color: #fee2e2;
+}
+
+.history-icon-medium {
+    -fx-background-color: #fef3c7;
+}
+
+.history-icon-low {
+    -fx-background-color: #dbeafe;
+}
+
+.history-icon-emoji {
+    -fx-font-size: 18px;
+}
+
+.history-event-message {
+    -fx-text-fill: #111827;
+    -fx-font-size: 15px;
+    -fx-font-weight: 500;
+}
+
+.history-type-badge {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+    -fx-background-radius: 4px;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 12px;
+}
+
+.history-event-location {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.history-severity-badge {
+    -fx-background-radius: 9999px;
+    -fx-padding: 4px 12px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.severity-high {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+}
+
+.severity-medium {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #d97706;
+}
+
+.severity-low {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #2563eb;
+}
+
+.history-info-row {
+    -fx-padding: 12px 0 0 0;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.history-info-label {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.history-info-value {
+    -fx-text-fill: #374151;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+/* Add Device Page Styles */
+.back-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 4px 0;
+    -fx-cursor: hand;
+}
+
+.back-btn:hover {
+    -fx-background-color: transparent;
+}
+
+.back-icon {
+    -fx-fill: #6b7280;
+}
+
+.back-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.back-btn:hover .back-icon {
+    -fx-fill: #111827;
+}
+
+.back-btn:hover .back-label {
+    -fx-text-fill: #111827;
+}
+
+.progress-steps-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.progress-step-circle {
+    -fx-min-width: 40px;
+    -fx-pref-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+    -fx-background-radius: 20px;
+}
+
+.progress-step-completed {
+    -fx-background-color: #10b981;
+}
+
+.progress-step-current {
+    -fx-background-color: #2563eb;
+}
+
+.progress-step-future {
+    -fx-background-color: #e5e7eb;
+}
+
+.progress-step-icon {
+    -fx-fill: white;
+}
+
+.progress-step-number {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+}
+
+.progress-step-future .progress-step-number {
+    -fx-text-fill: #6b7280;
+}
+
+.progress-step-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+}
+
+.progress-connector {
+    -fx-background-color: #e5e7eb;
+    -fx-pref-height: 2px;
+    -fx-min-height: 2px;
+    -fx-max-height: 2px;
+}
+
+.progress-connector-completed {
+    -fx-background-color: #10b981;
+}
+
+.step-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+
+.device-type-grid {
+    -fx-hgap: 16px;
+    -fx-vgap: 16px;
+}
+
+.device-type-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.device-type-card:hover {
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 0, 4);
+}
+
+.device-type-icon-box {
+    -fx-background-radius: 8px;
+    -fx-min-width: 64px;
+    -fx-pref-width: 64px;
+    -fx-max-width: 64px;
+    -fx-min-height: 64px;
+    -fx-pref-height: 64px;
+    -fx-max-height: 64px;
+}
+
+.device-type-icon-blue {
+    -fx-background-color: #dbeafe;
+}
+
+.device-type-icon-blue .device-type-icon {
+    -fx-fill: #2563eb;
+}
+
+.device-type-icon-green {
+    -fx-background-color: #d1fae5;
+}
+
+.device-type-icon-green .device-type-icon {
+    -fx-fill: #10b981;
+}
+
+.device-type-icon-amber {
+    -fx-background-color: #fef3c7;
+}
+
+.device-type-icon-amber .device-type-icon {
+    -fx-fill: #f59e0b;
+}
+
+.device-type-icon-purple {
+    -fx-background-color: #e9d5ff;
+}
+
+.device-type-icon-purple .device-type-icon {
+    -fx-fill: #9333ea;
+}
+
+.device-type-name {
+    -fx-text-fill: #111827;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+}
+
+.device-type-description {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.configure-form-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.form-field-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.form-text-field {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 14px;
+}
+
+.form-text-field:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: white;
+}
+
+.form-combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px;
+}
+
+.form-combo-box:focused {
+    -fx-border-color: #2563eb;
+}
+
+.form-combo-box .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #374151;
+}
+
+.connect-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.connect-icon-circle {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 9999px;
+}
+
+.connect-wifi-icon {
+    -fx-fill: #2563eb;
+}
+
+.connect-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+}
+
+.connect-subtitle {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.status-icon-completed {
+    -fx-fill: #10b981;
+}
+
+.status-text-completed {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.status-text-pending {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 14px;
+}
+
+.status-spinner {
+    -fx-progress-color: #2563eb;
+}
+
+.complete-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.complete-icon-circle {
+    -fx-background-color: #d1fae5;
+    -fx-background-radius: 9999px;
+}
+
+.complete-success-icon {
+    -fx-fill: #10b981;
+}
+
+.complete-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+
+.complete-subtitle {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+/* Settings Page Styles */
+.settings-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-spacing: 16px;
+}
+
+.settings-section-icon {
+    -fx-fill: #2563eb;
+}
+
+.settings-section-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+}
+
+.settings-subsection-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+}
+
+.settings-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.settings-text-field {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 14px;
+}
+
+.settings-text-field:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: white;
+}
+
+.settings-combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 12px;
+}
+
+.settings-combo-box:focused {
+    -fx-border-color: #2563eb;
+}
+
+.settings-combo-box .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+}
+
+.settings-separator {
+    -fx-background-color: #e5e7eb;
+}
+
+.settings-option-icon {
+    -fx-fill: #9ca3af;
+}
+
+.settings-option-label {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.settings-option-desc {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.settings-info-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.settings-info-value {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+}
+
+.settings-info-value-success {
+    -fx-text-fill: #10b981;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+/* Profile Page Styles */
+.profile-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.profile-avatar {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 62px;
+    -fx-min-width: 96px;
+    -fx-pref-width: 96px;
+    -fx-max-width: 96px;
+    -fx-min-height: 96px;
+    -fx-pref-height: 96px;
+    -fx-max-height: 96px;
+}
+
+.profile-avatar-text {
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 32px;
+    -fx-font-weight: 600;
+}
+
+.profile-camera-btn {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 20px;
+    -fx-min-width: 36px;
+    -fx-pref-width: 36px;
+    -fx-max-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-height: 36px;
+    -fx-translate-x: 30px;
+    -fx-translate-y: 30px;
+    -fx-cursor: hand;
+}
+
+.profile-camera-btn:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.profile-camera-icon {
+    -fx-fill: white;
+}
+
+.profile-name {
+    -fx-text-fill: #111827;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+
+.profile-role-badge {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #2563eb;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 12px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.profile-contact-box {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.profile-contact-icon {
+    -fx-fill: #9ca3af;
+}
+
+.profile-contact-text {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+}
+
+.profile-separator {
+    -fx-background-color: #e5e7eb;
+}
+
+.profile-edit-btn {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 8px;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-padding: 10px 16px;
+}
+
+.profile-edit-btn:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.profile-edit-btn .btn-icon {
+    -fx-fill: white;
+}
+
+.profile-edit-btn .btn-label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.profile-card-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+}
+
+.profile-stat-icon-box {
+    -fx-background-radius: 8px;
+    -fx-min-width: 40px;
+    -fx-pref-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+}
+
+.profile-stat-icon-blue {
+    -fx-background-color: #dbeafe;
+}
+
+.profile-stat-icon {
+    -fx-fill: #2563eb;
+}
+
+.profile-stat-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 14px;
+}
+
+.profile-stat-value {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.profile-activity-icon-box {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 8px;
+    -fx-min-width: 40px;
+    -fx-pref-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+}
+
+.profile-activity-icon {
+    -fx-fill: #2563eb;
+}
+
+.profile-activity-action {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.profile-activity-clock-icon {
+    -fx-fill: #6b7280;
+}
+
+.profile-activity-details {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.profile-pref-box {
+    -fx-background-color: #f9fafb;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.profile-pref-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+}
+
+.profile-pref-value {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.profile-devices-badge {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #2563eb;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 12px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.profile-device-item {
+    -fx-background-color: #f9fafb;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.profile-device-name {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.profile-device-info {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 14px;
+}
+
+.profile-device-remove-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 6px;
+}
+
+.profile-device-remove-btn:hover {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #b91c1c;
+}
+
+/* Custom Title Bar Styles */
+.custom-title-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 1px 0;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+}
+
+.title-bar-icon-box {
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 6px;
+    -fx-min-width: 32px;
+    -fx-pref-width: 32px;
+    -fx-max-width: 32px;
+    -fx-min-height: 32px;
+    -fx-pref-height: 32px;
+    -fx-max-height: 32px;
+}
+
+.title-bar-icon {
+    -fx-fill: white;
+}
+
+.title-bar-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.title-bar-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-min-width: 46px;
+    -fx-pref-width: 46px;
+    -fx-max-width: 46px;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+    -fx-cursor: hand;
+}
+
+.title-bar-btn-icon {
+    -fx-fill: #6b7280;
+}
+
+.title-bar-minimize:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.title-bar-maximize:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.title-bar-close:hover {
+    -fx-background-color: #dc2626;
+}
+
+.title-bar-close:hover .title-bar-btn-icon {
+    -fx-fill: white;
+}

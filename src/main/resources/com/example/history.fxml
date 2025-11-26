@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.HistoryController"
+      styleClass="dashboard-root">
+    
+    <!-- Sidebar Component -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Activity History" styleClass="page-title"/>
+                    <Label text="View all security events and activities" styleClass="page-subtitle"/>
+                </VBox>
+                <HBox spacing="8">
+                    <Button styleClass="secondary-btn">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <FontAwesomeIconView glyphName="FILTER" styleClass="btn-icon" size="16"/>
+                                <Label text="Filter" styleClass="btn-label"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    <Button styleClass="secondary-btn">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <FontAwesomeIconView glyphName="DOWNLOAD" styleClass="btn-icon" size="16"/>
+                                <Label text="Export" styleClass="btn-label"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </HBox>
+            
+            <!-- Date Range Selector -->
+            <VBox styleClass="date-range-card" spacing="16">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="Start Date" styleClass="date-label"/>
+                        <DatePicker fx:id="startDatePicker" styleClass="date-picker" promptText="mm/dd/yyyy" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="End Date" styleClass="date-label"/>
+                        <DatePicker fx:id="endDatePicker" styleClass="date-picker" promptText="mm/dd/yyyy" maxWidth="Infinity"/>
+                    </VBox>
+                    <Button styleClass="primary-btn" onAction="#handleApplyDateFilter">
+                        <graphic>
+                            <Label text="Apply" styleClass="btn-label"/>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+            
+            <!-- Stats Grid -->
+            <GridPane styleClass="stats-grid" hgap="16" vgap="16" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="24" bottom="24"/>
+                </padding>
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                </columnConstraints>
+                
+                <!-- Total Events -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="0" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Total Events" styleClass="stat-label"/>
+                            <Label fx:id="totalEventsLabel" text="9" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-blue">
+                            <FontAwesomeIconView glyphName="HISTORY" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Today -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="1" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Today" styleClass="stat-label"/>
+                            <Label fx:id="todayEventsLabel" text="6" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-green">
+                            <FontAwesomeIconView glyphName="CALENDAR" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- This Week -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="2" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="This Week" styleClass="stat-label"/>
+                            <Label fx:id="weekEventsLabel" text="9" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-amber">
+                            <FontAwesomeIconView glyphName="CALENDAR" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- High Priority -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="3" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="High Priority" styleClass="stat-label"/>
+                            <Label fx:id="highPriorityLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-red">
+                            <FontAwesomeIconView glyphName="EXCLAMATION_TRIANGLE" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+            </GridPane>
+            
+            <!-- Timeline -->
+            <VBox fx:id="timelineContainer" styleClass="timeline-container" spacing="24">
+                <padding>
+                    <Insets top="0"/>
+                </padding>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

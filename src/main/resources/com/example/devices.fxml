@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.DevicesController"
+      styleClass="dashboard-root">
+    
+    <!-- Sidebar Component -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Devices" styleClass="page-title"/>
+                    <Label text="Manage all your security devices" styleClass="page-subtitle"/>
+                </VBox>
+                <Button styleClass="primary-btn" onAction="#handleAddDevice">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER">
+                            <FontAwesomeIconView glyphName="PLUS" styleClass="btn-icon" size="16"/>
+                            <Label text="Add Device" styleClass="btn-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+            </HBox>
+            
+            <!-- Stats Grid -->
+            <GridPane styleClass="stats-grid" hgap="16" vgap="16" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="24" bottom="24"/>
+                </padding>
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                </columnConstraints>
+                
+                <!-- Total Devices -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="0" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Total Devices" styleClass="stat-label"/>
+                            <Label fx:id="totalDevicesLabel" text="12" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-blue">
+                            <FontAwesomeIconView glyphName="MICROCHIP" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Online -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="1" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Online" styleClass="stat-label"/>
+                            <Label fx:id="onlineDevicesLabel" text="11" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-green">
+                            <FontAwesomeIconView glyphName="CHECK_CIRCLE" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Offline -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="2" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Offline" styleClass="stat-label"/>
+                            <Label fx:id="offlineDevicesLabel" text="1" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-red">
+                            <FontAwesomeIconView glyphName="TIMES_CIRCLE" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+                
+                <!-- Low Battery -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="3" maxWidth="Infinity">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Low Battery" styleClass="stat-label"/>
+                            <Label text="1" styleClass="stat-value"/>
+                        </VBox>
+                        <StackPane styleClass="stat-icon-box, stat-icon-amber">
+                            <FontAwesomeIconView glyphName="BATTERY_QUARTER" styleClass="stat-icon-fa" size="20"/>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+            </GridPane>
+            
+            <!-- Tabs -->
+            <VBox alignment="TOP_LEFT" maxWidth="600">
+                <HBox styleClass="devices-tabs" spacing="0">
+                    <Button fx:id="tabAll" styleClass="tab-btn, tab-btn-active" onAction="#handleTabAll" text="All Devices"/>
+                    <Button fx:id="tabCameras" styleClass="tab-btn" onAction="#handleTabCameras" text="Cameras"/>
+                    <Button fx:id="tabDoors" styleClass="tab-btn" onAction="#handleTabDoors" text="Doors"/>
+                    <Button fx:id="tabWindows" styleClass="tab-btn" onAction="#handleTabWindows" text="Windows"/>
+                    <Button fx:id="tabMotion" styleClass="tab-btn" onAction="#handleTabMotion" text="Motion"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Devices Grid -->
+            <GridPane fx:id="devicesGrid" styleClass="devices-grid" hgap="16" vgap="16">
+                <padding>
+                    <Insets top="24"/>
+                </padding>
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </VBox>
+    </ScrollPane>
+</HBox>

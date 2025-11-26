@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Run App" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.example.Main" />
+    <module name="SafeNest" />
+    <option name="VM_PARAMETERS" value="--module-path &quot;C:\Users\PC\.m2\repository\org\openjfx\javafx-controls\21;C:\Users\PC\.m2\repository\org\openjfx\javafx-fxml\21;C:\Users\PC\.m2\repository\org\openjfx\javafx-graphics\21;C:\Users\PC\.m2\repository\org\openjfx\javafx-base\21&quot; --add-modules javafx.controls,javafx.fxml,javafx.graphics" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

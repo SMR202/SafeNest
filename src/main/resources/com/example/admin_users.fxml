@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.controller.AdminUsersController"
+      styleClass="dashboard-root">
+
+    <!-- Sidebar Component -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="User Management" styleClass="page-title"/>
+                    <Label text="Manage user accounts, roles and access" styleClass="page-subtitle"/>
+                </VBox>
+                <Button styleClass="primary-btn" onAction="#handleCreateUser">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER">
+                            <FontAwesomeIconView glyphName="USER_PLUS" styleClass="btn-icon" size="16"/>
+                            <Label text="Add User" styleClass="btn-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Main split: table on left, details on right -->
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+                <!-- Left: Users table -->
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="Users" styleClass="section-title"/>
+
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="nameColumn" text="Name" prefWidth="200"/>
+                            <TableColumn fx:id="emailColumn" text="Email" prefWidth="260"/>
+                            <TableColumn fx:id="roleColumn" text="Role" prefWidth="120"/>
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+
+                    <!-- Actions -->
+                    <HBox spacing="8" alignment="CENTER_RIGHT">
+                        <padding>
+                            <Insets top="8"/>
+                        </padding>
+                        <Button styleClass="secondary-btn" onAction="#handleResetPassword">
+                            <graphic>
+                                <HBox spacing="8" alignment="CENTER">
+                                    <FontAwesomeIconView glyphName="UNLOCK_ALT" styleClass="btn-icon" size="14"/>
+                                    <Label text="Reset Password" styleClass="btn-label"/>
+                                </HBox>
+                            </graphic>
+                        </Button>
+                        <Button styleClass="secondary-btn" onAction="#handleDeleteUser">
+                            <graphic>
+                                <HBox spacing="8" alignment="CENTER">
+                                    <FontAwesomeIconView glyphName="TRASH" styleClass="btn-icon" size="14"/>
+                                    <Label text="Delete User" styleClass="btn-label"/>
+                                </HBox>
+                            </graphic>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <!-- Right: Selected user details & devices -->
+                <VBox spacing="12" prefWidth="420">
+                    <Label text="Selected User Details" styleClass="section-title"/>
+
+                    <VBox styleClass="card" spacing="4">
+                        <padding>
+                            <Insets top="12" right="12" bottom="12" left="12"/>
+                        </padding>
+                        <Label text="Profile" styleClass="section-subtitle"/>
+
+                        <GridPane hgap="8" vgap="4">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="35"/>
+                                <ColumnConstraints percentWidth="65"/>
+                            </columnConstraints>
+
+                            <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailNameLabel" text="-" styleClass="detail-value"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Email" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailEmailLabel" text="-" styleClass="detail-value"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Role" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailRoleLabel" text="-" styleClass="detail-value"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Status" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailStatusLabel" text="-" styleClass="detail-value"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Home Address" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <Label fx:id="detailHomeAddressLabel" text="-" styleClass="detail-value"
+                                   wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="8" VBox.vgrow="ALWAYS">
+                        <padding>
+                            <Insets top="12" right="12" bottom="12" left="12"/>
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Devices" styleClass="section-subtitle"/>
+                            <Label fx:id="detailDevicesCountLabel" text="(0)" styleClass="badge-muted"/>
+                        </HBox>
+
+                        <TableView fx:id="devicesTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="deviceNameColumn" text="Name" prefWidth="160"/>
+                                <TableColumn fx:id="deviceTypeColumn" text="Type" prefWidth="80"/>
+                                <TableColumn fx:id="deviceLocationColumn" text="Location" prefWidth="120"/>
+                                <TableColumn fx:id="deviceStatusColumn" text="Status" prefWidth="80"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</HBox>

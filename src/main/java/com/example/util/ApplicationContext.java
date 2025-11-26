@@ -25,7 +25,6 @@ public class ApplicationContext {
     // Demo / simulation flags
     private boolean alertsSimulationEnabled = true;
 
-
     // Service layer (initialized once)
     private AuthenticationService authenticationService;
     private SessionManager sessionManager;
@@ -45,6 +44,7 @@ public class ApplicationContext {
     private SensorDAO sensorDAO;
     private CameraDAO cameraDAO;
     private AlertRuleDAO alertRuleDAO;
+    private TestLogDAO testLogDAO;
 
     /**
      * Private constructor for singleton pattern.
@@ -79,6 +79,7 @@ public class ApplicationContext {
         this.sensorDAO = new SensorDAOImpl();
         this.cameraDAO = new CameraDAOImpl();
         this.alertRuleDAO = new AlertRuleDAOImpl();
+        this.testLogDAO = new TestLogDAOImpl();
     }
 
     /**
@@ -216,6 +217,10 @@ public class ApplicationContext {
 
     public AlertRuleDAO getAlertRuleDAO() {
         return alertRuleDAO;
+    }
+
+    public TestLogDAO getTestLogDAO() {
+        return testLogDAO;
     }
 
     // ==================== Demo / test helpers ====================

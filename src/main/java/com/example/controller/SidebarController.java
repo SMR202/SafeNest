@@ -38,6 +38,8 @@ public class SidebarController {
     @FXML
     private Button devicesBtn;
     @FXML
+    private Button testDevicesBtn;
+    @FXML
     private Button alertsBtn;
     @FXML
     private Button schedulesBtn;
@@ -103,6 +105,7 @@ public class SidebarController {
         // Remove active class from all nav buttons
         dashboardBtn.getStyleClass().remove("nav-btn-active");
         devicesBtn.getStyleClass().remove("nav-btn-active");
+        testDevicesBtn.getStyleClass().remove("nav-btn-active");
         alertsBtn.getStyleClass().remove("nav-btn-active");
         schedulesBtn.getStyleClass().remove("nav-btn-active");
         historyBtn.getStyleClass().remove("nav-btn-active");
@@ -117,6 +120,9 @@ public class SidebarController {
                 break;
             case "devices":
                 devicesBtn.getStyleClass().add("nav-btn-active");
+                break;
+            case "testdevices":
+                testDevicesBtn.getStyleClass().add("nav-btn-active");
                 break;
             case "alerts":
                 alertsBtn.getStyleClass().add("nav-btn-active");
@@ -176,6 +182,11 @@ public class SidebarController {
     @FXML
     private void handleDevices() {
         navigateToPage("devices", "devices.fxml");
+    }
+
+    @FXML
+    private void handleTestDevices() {
+        navigateToPage("testdevices", "testdevices.fxml");
     }
 
     @FXML

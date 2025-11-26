@@ -279,3 +279,26 @@ ALTER ROLE db_owner ADD MEMBER SafeNestUser;
 GO
 
 PRINT 'SafeNestUser login created with password: StrongPassword123!';
+
+SELECT user_id, name, email, login_id, role, status 
+FROM Users 
+WHERE email = 'sameeramjad202@gmail.com';
+
+UPDATE Users SET password_hash = '1/GMyDPUFR/DMUkmWiaKJQ==:EEhSaB7wPHt1zLk1EdjQQnd8zOP/izpAJT2+yaYqWeI=' WHERE email = 'sameeramjad202@gmail.com';
+
+USE SafeNestDatabase;
+GO
+
+-- Get your home_id
+DECLARE @homeId INT = (SELECT TOP 1 home_id FROM Homes WHERE user_id = (SELECT user_id FROM Users WHERE email = 'sameeramjad202@gmail.com'));
+
+-- Add some test devices
+INSERT INTO Devices (home_id, zone_id, device_type, name, model, status, location, enrolled_at, last_seen)
+VALUES 
+    (@homeId, NULL, 'CAMERA', 'Front Door Camera', 'Ring Pro', 'ONLINE', 'Front Door', GETDATE(), GETDATE()),
+    (@homeId, NULL, 'SENSOR', 'Living Room Motion', 'PIR-100', 'ONLINE', 'Living Room', GETDATE(), GETDATE()),
+    (@homeId, NULL, 'SENSOR', 'Back Door Sensor', 'MS-200', 'OFFLINE', 'Back Door', GETDATE(), GETDATE());
+
+PRINT 'Test devices added!';
+
+select * from Users;

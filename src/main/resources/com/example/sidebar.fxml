@@ -90,6 +90,15 @@
             </graphic>
         </Button>
         
+        <Button fx:id="testDevicesBtn" styleClass="nav-btn" onAction="#handleTestDevices" maxWidth="Infinity">
+            <graphic>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <FontAwesomeIconView glyphName="STETHOSCOPE" styleClass="nav-icon" size="20"/>
+                    <Label text="Test Devices" styleClass="nav-label" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </graphic>
+        </Button>
+        
         <Button fx:id="alertsBtn" styleClass="nav-btn" onAction="#handleAlerts" maxWidth="Infinity">
             <graphic>
                 <HBox spacing="12" alignment="CENTER_LEFT">

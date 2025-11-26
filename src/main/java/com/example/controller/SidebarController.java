@@ -42,6 +42,8 @@ public class SidebarController {
     @FXML
     private Button alertsBtn;
     @FXML
+    private Button alertRulesBtn;
+    @FXML
     private Button schedulesBtn;
     @FXML
     private Button historyBtn;
@@ -107,6 +109,7 @@ public class SidebarController {
         devicesBtn.getStyleClass().remove("nav-btn-active");
         testDevicesBtn.getStyleClass().remove("nav-btn-active");
         alertsBtn.getStyleClass().remove("nav-btn-active");
+        alertRulesBtn.getStyleClass().remove("nav-btn-active");
         schedulesBtn.getStyleClass().remove("nav-btn-active");
         historyBtn.getStyleClass().remove("nav-btn-active");
         if (usersBtn != null) {
@@ -126,6 +129,9 @@ public class SidebarController {
                 break;
             case "alerts":
                 alertsBtn.getStyleClass().add("nav-btn-active");
+                break;
+            case "alertrules":
+                alertRulesBtn.getStyleClass().add("nav-btn-active");
                 break;
             case "schedules":
                 schedulesBtn.getStyleClass().add("nav-btn-active");
@@ -192,6 +198,11 @@ public class SidebarController {
     @FXML
     private void handleAlerts() {
         navigateToPage("alerts", "alerts.fxml");
+    }
+
+    @FXML
+    private void handleAlertRules() {
+        navigateToPage("alertrules", "alertrules.fxml");
     }
 
     @FXML

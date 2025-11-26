@@ -11,6 +11,7 @@ IF OBJECT_ID('NotificationChannels', 'U') IS NOT NULL DROP TABLE NotificationCha
 IF OBJECT_ID('AlertRules', 'U') IS NOT NULL DROP TABLE AlertRules;
 IF OBJECT_ID('Alerts', 'U') IS NOT NULL DROP TABLE Alerts;
 IF OBJECT_ID('Events', 'U') IS NOT NULL DROP TABLE Events;
+IF OBJECT_ID('TestLogs', 'U') IS NOT NULL DROP TABLE TestLogs;
 IF OBJECT_ID('Cameras', 'U') IS NOT NULL DROP TABLE Cameras;
 IF OBJECT_ID('Sensors', 'U') IS NOT NULL DROP TABLE Sensors;
 IF OBJECT_ID('Devices', 'U') IS NOT NULL DROP TABLE Devices;
@@ -83,13 +84,33 @@ CREATE TABLE Cameras (
 );
 
 -- Events Table (FIXED - NO ACTION to avoid cascade conflict)
+-- Updated: Added user_id field for tracking which user performed the action
 CREATE TABLE Events (
     event_id INT PRIMARY KEY IDENTITY(1,1),
     device_id INT FOREIGN KEY REFERENCES Devices(device_id) ON DELETE NO ACTION,
-    event_type NVARCHAR(50) CHECK (event_type IN ('MOTION', 'DOOR_OPEN', 'WINDOW_BREACH', 'SYSTEM_ARM', 'SYSTEM_DISARM')),
+    user_id INT NULL, -- Tracks which user performed the action (NULL for system events)
+    event_type NVARCHAR(50) CHECK (event_type IN (
+        'MOTION', 'DOOR_OPEN', 'WINDOW_BREACH', 
+        'SYSTEM_ARM', 'SYSTEM_DISARM', 'CONFIG_CHANGE',
+        'USER_LOGIN', 'USER_LOGOUT', 
+        'DEVICE_ADDED', 'DEVICE_REMOVED', 'DEVICE_TEST',
+        'ALERT_CREATED', 'ALERT_RESOLVED',
+        'EXPORT_REPORT', 'PROFILE_UPDATED'
+    )),
     severity NVARCHAR(20) CHECK (severity IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
     result NVARCHAR(MAX),
     timestamp DATETIME DEFAULT GETDATE()
+);
+
+-- TestLogs Table (for device testing/calibration)
+CREATE TABLE TestLogs (
+    test_id INT PRIMARY KEY IDENTITY(1,1),
+    device_id INT FOREIGN KEY REFERENCES Devices(device_id) ON DELETE CASCADE,
+    test_type NVARCHAR(50) NOT NULL,
+    test_result NVARCHAR(20) CHECK (test_result IN ('PASS', 'FAIL', 'PENDING')) NOT NULL,
+    details NVARCHAR(MAX),
+    tested_by INT FOREIGN KEY REFERENCES Users(user_id) ON DELETE NO ACTION,
+    tested_at DATETIME DEFAULT GETDATE()
 );
 
 -- Alerts Table

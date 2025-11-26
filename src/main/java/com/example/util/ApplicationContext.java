@@ -45,6 +45,7 @@ public class ApplicationContext {
     private CameraDAO cameraDAO;
     private AlertRuleDAO alertRuleDAO;
     private TestLogDAO testLogDAO;
+    private NotificationChannelDAO notificationChannelDAO;
 
     /**
      * Private constructor for singleton pattern.
@@ -80,6 +81,7 @@ public class ApplicationContext {
         this.cameraDAO = new CameraDAOImpl();
         this.alertRuleDAO = new AlertRuleDAOImpl();
         this.testLogDAO = new TestLogDAOImpl();
+        this.notificationChannelDAO = new NotificationChannelDAOImpl();
     }
 
     /**
@@ -221,6 +223,10 @@ public class ApplicationContext {
 
     public TestLogDAO getTestLogDAO() {
         return testLogDAO;
+    }
+
+    public NotificationChannelDAO getNotificationChannelDAO() {
+        return notificationChannelDAO;
     }
 
     // ==================== Demo / test helpers ====================

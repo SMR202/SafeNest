@@ -14,17 +14,22 @@ public class EventDAOImpl implements EventDAO {
 
     @Override
     public Event create(Event event) {
-        String sql = "INSERT INTO Events (device_id, event_type, severity, result, timestamp) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Events (device_id, user_id, event_type, severity, result, timestamp) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setInt(1, event.getDeviceId());
-            ps.setString(2, event.getEventType().name());
-            ps.setString(3, event.getSeverity().name());
-            ps.setString(4, event.getResult());
-            
+            if (event.getUserId() != null) {
+                ps.setInt(2, event.getUserId());
+            } else {
+                ps.setNull(2, Types.INTEGER);
+            }
+            ps.setString(3, event.getEventType().name());
+            ps.setString(4, event.getSeverity().name());
+            ps.setString(5, event.getResult());
+
             Timestamp now = new Timestamp(System.currentTimeMillis());
-            ps.setTimestamp(5, now);
+            ps.setTimestamp(6, now);
 
             int affectedRows = ps.executeUpdate();
             if (affectedRows > 0) {
@@ -46,11 +51,12 @@ public class EventDAOImpl implements EventDAO {
     public Event findById(int eventId) {
         String sql = "SELECT * FROM Events WHERE event_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, eventId);
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) return mapRowToEvent(rs);
+                if (rs.next())
+                    return mapRowToEvent(rs);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -63,7 +69,7 @@ public class EventDAOImpl implements EventDAO {
         List<Event> events = new ArrayList<>();
         String sql = "SELECT * FROM Events WHERE device_id = ? ORDER BY timestamp DESC";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, deviceId);
             try (ResultSet rs = ps.executeQuery()) {
@@ -82,11 +88,58 @@ public class EventDAOImpl implements EventDAO {
         List<Event> events = new ArrayList<>();
         String sql = "SELECT * FROM Events ORDER BY timestamp DESC";
         try (Connection conn = DatabaseConnection.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 events.add(mapRowToEvent(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return events;
+    }
+
+    @Override
+    public List<Event> findByFilters(Timestamp startDate, Timestamp endDate, Integer deviceId, EventType eventType) {
+        List<Event> events = new ArrayList<>();
+        StringBuilder sql = new StringBuilder("SELECT * FROM Events WHERE 1=1");
+
+        if (startDate != null) {
+            sql.append(" AND timestamp >= ?");
+        }
+        if (endDate != null) {
+            sql.append(" AND timestamp <= ?");
+        }
+        if (deviceId != null) {
+            sql.append(" AND device_id = ?");
+        }
+        if (eventType != null) {
+            sql.append(" AND event_type = ?");
+        }
+        sql.append(" ORDER BY timestamp DESC");
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            int paramIndex = 1;
+            if (startDate != null) {
+                ps.setTimestamp(paramIndex++, startDate);
+            }
+            if (endDate != null) {
+                ps.setTimestamp(paramIndex++, endDate);
+            }
+            if (deviceId != null) {
+                ps.setInt(paramIndex++, deviceId);
+            }
+            if (eventType != null) {
+                ps.setString(paramIndex++, eventType.name());
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    events.add(mapRowToEvent(rs));
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -98,6 +151,10 @@ public class EventDAOImpl implements EventDAO {
         Event event = new Event();
         event.setEventId(rs.getInt("event_id"));
         event.setDeviceId(rs.getInt("device_id"));
+        int userId = rs.getInt("user_id");
+        if (!rs.wasNull()) {
+            event.setUserId(userId);
+        }
         event.setEventType(EventType.valueOf(rs.getString("event_type")));
         event.setSeverity(Severity.valueOf(rs.getString("severity")));
         event.setResult(rs.getString("result"));

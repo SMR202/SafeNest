@@ -109,6 +109,15 @@
             </graphic>
         </Button>
         
+        <Button fx:id="alertRulesBtn" styleClass="nav-btn" onAction="#handleAlertRules" maxWidth="Infinity">
+            <graphic>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <FontAwesomeIconView glyphName="EXCLAMATION_TRIANGLE" styleClass="nav-icon" size="20"/>
+                    <Label text="Alert Rules" styleClass="nav-label" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </graphic>
+        </Button>
+        
         <Button fx:id="schedulesBtn" styleClass="nav-btn" onAction="#handleSchedules" maxWidth="Infinity">
             <graphic>
                 <HBox spacing="12" alignment="CENTER_LEFT">

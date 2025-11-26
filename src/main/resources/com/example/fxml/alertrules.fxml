@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.controller.AlertRulesController"
+      styleClass="content-area">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <FontAwesomeIconView glyphName="EXCLAMATION_TRIANGLE" size="32" styleClass="page-icon"/>
+        <Text text="Alert Rules &amp; Channels" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Add Rule" styleClass="btn-primary" onAction="#handleAddRule">
+            <graphic>
+                <FontAwesomeIconView glyphName="PLUS" size="14"/>
+            </graphic>
+        </Button>
+        <Button text="Add Channel" styleClass="btn-secondary" onAction="#handleAddChannel">
+            <graphic>
+                <FontAwesomeIconView glyphName="PLUS" size="14"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Alert Rules Section -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <FontAwesomeIconView glyphName="BELL" size="20" styleClass="section-icon"/>
+            <Text text="Alert Rules" styleClass="section-title"/>
+        </HBox>
+
+        <!-- Rules List -->
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+            <VBox fx:id="rulesContainer" spacing="10">
+                <padding>
+                    <Insets top="5" right="5" bottom="5" left="5"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Notification Channels Section -->
+    <VBox spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <FontAwesomeIconView glyphName="PAPER_PLANE" size="20" styleClass="section-icon"/>
+            <Text text="Notification Channels" styleClass="section-title"/>
+        </HBox>
+
+        <!-- Channels List -->
+        <ScrollPane fitToWidth="true" prefHeight="200">
+            <VBox fx:id="channelsContainer" spacing="10">
+                <padding>
+                    <Insets top="5" right="5" bottom="5" left="5"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+</VBox>

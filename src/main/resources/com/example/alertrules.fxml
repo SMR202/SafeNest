@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.controller.AlertRulesController"
+      styleClass="dashboard-root">
+    
+    <!-- Sidebar Component -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    
+    <!-- Main Content Area -->
+    <ScrollPane styleClass="main-content-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="main-content">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Alert Rules &amp; Channels" styleClass="page-title"/>
+                    <Label text="Configure alert rules and notification channels" styleClass="page-subtitle"/>
+                </VBox>
+                <HBox spacing="8">
+                    <Button styleClass="primary-btn" onAction="#handleAddRule">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <FontAwesomeIconView glyphName="PLUS" styleClass="btn-icon" size="16"/>
+                                <Label text="Add Rule" styleClass="btn-label"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    <Button styleClass="secondary-btn" onAction="#handleAddChannel">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <FontAwesomeIconView glyphName="PLUS" styleClass="btn-icon" size="16"/>
+                                <Label text="Add Channel" styleClass="btn-label"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </HBox>
+            
+            <!-- Alert Rules Section -->
+            <VBox spacing="16" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="24" bottom="0"/>
+                </padding>
+                
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <FontAwesomeIconView glyphName="BELL" size="20" styleClass="section-icon-title"/>
+                    <Label text="Alert Rules" styleClass="section-title"/>
+                </HBox>
+                
+                <!-- Rules List -->
+                <VBox fx:id="rulesContainer" spacing="12" styleClass="content-card">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+                </VBox>
+            </VBox>
+            
+            <!-- Notification Channels Section -->
+            <VBox spacing="16">
+                <padding>
+                    <Insets top="24" bottom="0"/>
+                </padding>
+                
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <FontAwesomeIconView glyphName="PAPER_PLANE" size="20" styleClass="section-icon-title"/>
+                    <Label text="Notification Channels" styleClass="section-title"/>
+                </HBox>
+                
+                <!-- Channels List -->
+                <VBox fx:id="channelsContainer" spacing="12" styleClass="content-card">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+                </VBox>
+            </VBox>
+            
+        </VBox>
+    </ScrollPane>
+    
+</HBox>

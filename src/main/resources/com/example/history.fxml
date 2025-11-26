@@ -26,7 +26,7 @@
                     <Label text="View all security events and activities" styleClass="page-subtitle"/>
                 </VBox>
                 <HBox spacing="8">
-                    <Button styleClass="secondary-btn">
+                    <Button fx:id="filterBtn" styleClass="secondary-btn" onAction="#handleFilter">
                         <graphic>
                             <HBox spacing="8" alignment="CENTER">
                                 <FontAwesomeIconView glyphName="FILTER" styleClass="btn-icon" size="16"/>
@@ -34,7 +34,7 @@
                             </HBox>
                         </graphic>
                     </Button>
-                    <Button styleClass="secondary-btn">
+                    <Button fx:id="exportBtn" styleClass="secondary-btn" onAction="#handleExport">
                         <graphic>
                             <HBox spacing="8" alignment="CENTER">
                                 <FontAwesomeIconView glyphName="DOWNLOAD" styleClass="btn-icon" size="16"/>
@@ -44,6 +44,35 @@
                     </Button>
                 </HBox>
             </HBox>
+            
+            <!-- Filters Panel (Initially Hidden) -->
+            <VBox fx:id="filtersPanel" styleClass="date-range-card" spacing="16" visible="false" managed="false">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+                <Label text="Filter Events" styleClass="section-title"/>
+                <GridPane hgap="16" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.33"/>
+                        <ColumnConstraints percentWidth="33.33"/>
+                        <ColumnConstraints percentWidth="33.33"/>
+                    </columnConstraints>
+                    <VBox spacing="8" GridPane.columnIndex="0">
+                        <Label text="Device" styleClass="date-label"/>
+                        <ComboBox fx:id="deviceFilterCombo" promptText="All Devices" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="8" GridPane.columnIndex="1">
+                        <Label text="Event Type" styleClass="date-label"/>
+                        <ComboBox fx:id="eventTypeFilterCombo" promptText="All Types" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="8" GridPane.columnIndex="2" alignment="BOTTOM_LEFT">
+                        <HBox spacing="8">
+                            <Button styleClass="primary-btn" onAction="#handleApplyFilters" text="Apply"/>
+                            <Button styleClass="secondary-btn" onAction="#handleClearFilters" text="Clear"/>
+                        </HBox>
+                    </VBox>
+                </GridPane>
+            </VBox>
             
             <!-- Date Range Selector -->
             <VBox styleClass="date-range-card" spacing="16">

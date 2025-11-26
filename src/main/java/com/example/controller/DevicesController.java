@@ -367,6 +367,10 @@ public class DevicesController {
         deleteTask.setOnSucceeded(ev -> {
             Boolean success = deleteTask.getValue();
             if (Boolean.TRUE.equals(success)) {
+                // Log device removal
+                logDeviceAction(Integer.parseInt(device.getId()), "DEVICE_REMOVED",
+                        "Device '" + device.getName() + "' was removed from the system");
+
                 // Remove from local list
                 allDevices.removeIf(d -> d.getId().equals(device.getId()));
 
@@ -689,6 +693,7 @@ public class DevicesController {
                     ApplicationContext ctx = ApplicationContext.getInstance();
                     com.safenest.model.Event event = new com.safenest.model.Event();
                     event.setDeviceId(deviceId);
+                    event.setUserId(ctx.getCurrentUser().getUserId());
                     event.setEventType(com.safenest.model.enums.EventType.CONFIG_CHANGE);
                     event.setSeverity(com.safenest.model.enums.Severity.LOW);
                     event.setResult(deviceType + " settings updated: " + details);
@@ -702,6 +707,30 @@ public class DevicesController {
         };
 
         new Thread(logTask, "log-config-task").start();
+    }
+
+    private void logDeviceAction(int deviceId, String eventTypeStr, String details) {
+        Task<Void> logTask = new Task<>() {
+            @Override
+            protected Void call() {
+                try {
+                    ApplicationContext ctx = ApplicationContext.getInstance();
+                    com.safenest.model.Event event = new com.safenest.model.Event();
+                    event.setDeviceId(deviceId);
+                    event.setUserId(ctx.getCurrentUser().getUserId());
+                    event.setEventType(com.safenest.model.enums.EventType.valueOf(eventTypeStr));
+                    event.setSeverity(com.safenest.model.enums.Severity.MEDIUM);
+                    event.setResult(details);
+                    event.setTimestamp(new java.sql.Timestamp(System.currentTimeMillis()));
+                    ctx.getEventDAO().create(event);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+                return null;
+            }
+        };
+
+        new Thread(logTask, "log-device-action").start();
     }
 
     private String getDeviceIcon(String type) {

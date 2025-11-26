@@ -5,5 +5,6 @@ public enum EventType {
     DOOR_OPEN,
     WINDOW_BREACH,
     SYSTEM_ARM,
-    SYSTEM_DISARM
+    SYSTEM_DISARM,
+    CONFIG_CHANGE
 }

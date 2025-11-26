@@ -18,8 +18,6 @@ import javafx.stage.Stage;
 import com.safenest.model.enums.UserRole;
 import java.util.Optional;
 
-
-
 import java.io.IOException;
 import java.util.List;
 import java.util.prefs.Preferences;
@@ -136,8 +134,7 @@ public class LoginController {
                 showInfo(
                         "OTP Sent",
                         "A one-time code has been sent to your registered contact.\n\n" +
-                                "For testing, your OTP is: " + otp
-                );
+                                "For testing, your OTP is: " + otp);
 
                 // Prompt user for OTP
                 TextInputDialog otpDialog = new TextInputDialog();
@@ -146,7 +143,7 @@ public class LoginController {
                 otpDialog.setContentText("OTP:");
 
                 Optional<String> otpResult = otpDialog.showAndWait();
-                if (otpResult.isEmpty()) {
+                if (!otpResult.isPresent()) {
                     showAlert("Login Cancelled", "You cancelled the OTP verification.");
                     return;
                 }
@@ -158,7 +155,8 @@ public class LoginController {
                     return;
                 }
 
-                // ====== STEP 3: Finalize login (Remember Me, session, homes, navigation) ======
+                // ====== STEP 3: Finalize login (Remember Me, session, homes, navigation)
+                // ======
 
                 // Handle Remember Me
                 if (rememberMeCheckbox.isSelected()) {

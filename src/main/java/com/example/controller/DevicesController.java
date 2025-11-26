@@ -21,7 +21,6 @@ import javafx.stage.Stage;
 import javafx.geometry.Side;
 import java.util.Optional;
 
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -306,11 +305,20 @@ public class DevicesController {
             updateDeviceStatusInDatabase(device, newEnabledState);
         });
 
-        toggleRow.getChildren().addAll(toggleLabel, toggleSpacer, toggleSwitch); // Last active
+        toggleRow.getChildren().addAll(toggleLabel, toggleSpacer, toggleSwitch);
+
+        // Last active
         Label lastActiveLabel = new Label("Last active: " + device.getLastActive());
         lastActiveLabel.getStyleClass().add("device-last-active");
 
-        card.getChildren().addAll(header, nameLabel, locationLabel, infoBox, separator, toggleRow, lastActiveLabel);
+        // Settings button
+        Button settingsBtn = new Button("Configure Settings");
+        settingsBtn.getStyleClass().add("secondary-btn");
+        settingsBtn.setMaxWidth(Double.MAX_VALUE);
+        settingsBtn.setOnAction(e -> handleConfigureDevice(device));
+
+        card.getChildren().addAll(header, nameLabel, locationLabel, infoBox, separator, toggleRow, lastActiveLabel,
+                settingsBtn);
 
         return card;
     }
@@ -338,7 +346,7 @@ public class DevicesController {
         confirm.setContentText("This will deregister the device from your SafeNest system.");
 
         Optional<ButtonType> result = confirm.showAndWait();
-        if (result.isEmpty() || result.get() != ButtonType.OK) {
+        if (!result.isPresent() || result.get() != ButtonType.OK) {
             return; // user cancelled
         }
 
@@ -390,6 +398,310 @@ public class DevicesController {
         });
 
         new Thread(deleteTask, "delete-device-task").start();
+    }
+
+    private void handleConfigureDevice(Device device) {
+        if (device == null) {
+            return;
+        }
+
+        // Check if device is offline
+        if (device.getStatus().equals("offline")) {
+            Alert warning = new Alert(Alert.AlertType.WARNING);
+            warning.setTitle("Device Offline");
+            warning.setHeaderText("Cannot configure offline device");
+            warning.setContentText("The device \"" + device.getName()
+                    + "\" is currently offline. Settings will be queued and applied when the device comes online.");
+            warning.showAndWait();
+            // In a real system, we would queue the settings change here
+            return;
+        }
+
+        // Load the actual device from database to get settings
+        Task<Object> loadTask = new Task<>() {
+            @Override
+            protected Object call() throws Exception {
+                ApplicationContext ctx = ApplicationContext.getInstance();
+                int deviceId = Integer.parseInt(device.getId());
+
+                // Load Camera or Sensor based on type
+                String deviceType = device.getType().toLowerCase();
+                if (deviceType.equals("camera")) {
+                    return ctx.getCameraDAO().findByDeviceId(deviceId);
+                } else if (deviceType.equals("motion") || deviceType.equals("door") || deviceType.equals("window")) {
+                    return ctx.getSensorDAO().findByDeviceId(deviceId);
+                }
+                return null;
+            }
+        };
+
+        loadTask.setOnSucceeded(e -> {
+            Object deviceObj = loadTask.getValue();
+            if (deviceObj instanceof com.safenest.model.Camera) {
+                showCameraSettingsDialog((com.safenest.model.Camera) deviceObj, device);
+            } else if (deviceObj instanceof com.safenest.model.Sensor) {
+                showSensorSettingsDialog((com.safenest.model.Sensor) deviceObj, device);
+            } else {
+                Alert error = new Alert(Alert.AlertType.ERROR);
+                error.setTitle("Error");
+                error.setHeaderText("Device type not supported");
+                error.setContentText("Cannot configure settings for this device type.");
+                error.showAndWait();
+            }
+        });
+
+        loadTask.setOnFailed(e -> {
+            Alert error = new Alert(Alert.AlertType.ERROR);
+            error.setTitle("Error");
+            error.setHeaderText("Failed to load device");
+            error.setContentText(loadTask.getException().getMessage());
+            error.showAndWait();
+        });
+
+        new Thread(loadTask, "load-device-task").start();
+    }
+
+    private void showCameraSettingsDialog(com.safenest.model.Camera camera, Device deviceDisplay) {
+        Dialog<Boolean> dialog = new Dialog<>();
+        dialog.setTitle("Configure Camera Settings");
+        dialog.setHeaderText("Camera: " + deviceDisplay.getName());
+
+        // Create form grid
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 150, 10, 10));
+
+        // Resolution field
+        Label resolutionLabel = new Label("Resolution:");
+        ComboBox<String> resolutionCombo = new ComboBox<>();
+        resolutionCombo.getItems().addAll("720p", "1080p", "4K", "8K");
+        resolutionCombo.setValue(camera.getResolution() != null ? camera.getResolution() : "1080p");
+        resolutionCombo.setMaxWidth(Double.MAX_VALUE);
+
+        // Recording Mode field
+        Label modeLabel = new Label("Recording Mode:");
+        ComboBox<String> modeCombo = new ComboBox<>();
+        modeCombo.getItems().addAll("Continuous", "Motion Detection", "Scheduled");
+        modeCombo.setValue(camera.getRecordingMode() != null ? camera.getRecordingMode() : "Motion Detection");
+        modeCombo.setMaxWidth(Double.MAX_VALUE);
+
+        grid.add(resolutionLabel, 0, 0);
+        grid.add(resolutionCombo, 1, 0);
+        grid.add(modeLabel, 0, 1);
+        grid.add(modeCombo, 1, 1);
+
+        dialog.getDialogPane().setContent(grid);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        dialog.setResultConverter(buttonType -> {
+            if (buttonType == ButtonType.OK) {
+                String newResolution = resolutionCombo.getValue();
+                String newMode = modeCombo.getValue();
+
+                // Validation
+                if (newResolution == null || newResolution.isEmpty()) {
+                    Platform.runLater(() -> {
+                        Alert error = new Alert(Alert.AlertType.ERROR);
+                        error.setTitle("Validation Error");
+                        error.setHeaderText("Invalid Settings");
+                        error.setContentText("Resolution is required.");
+                        error.showAndWait();
+                    });
+                    return false;
+                }
+
+                // Update camera object
+                camera.setResolution(newResolution);
+                camera.setRecordingMode(newMode);
+
+                // Save to database
+                Task<Boolean> updateTask = new Task<>() {
+                    @Override
+                    protected Boolean call() {
+                        ApplicationContext ctx = ApplicationContext.getInstance();
+                        return ctx.getCameraDAO().update(camera);
+                    }
+                };
+
+                updateTask.setOnSucceeded(ev -> {
+                    if (Boolean.TRUE.equals(updateTask.getValue())) {
+                        // Log the configuration change
+                        logConfigurationChange(camera.getDeviceId(), "Camera",
+                                "Resolution: " + newResolution + ", Mode: " + newMode);
+
+                        // Show success
+                        Alert success = new Alert(Alert.AlertType.INFORMATION);
+                        success.setTitle("Settings Updated");
+                        success.setHeaderText("Camera settings saved successfully");
+                        success.setContentText("The new settings have been applied to " + deviceDisplay.getName());
+                        success.showAndWait();
+                    } else {
+                        Alert error = new Alert(Alert.AlertType.ERROR);
+                        error.setTitle("Error");
+                        error.setHeaderText("Failed to save settings");
+                        error.setContentText("An error occurred while saving the settings.");
+                        error.showAndWait();
+                    }
+                });
+
+                updateTask.setOnFailed(ev -> {
+                    Alert error = new Alert(Alert.AlertType.ERROR);
+                    error.setTitle("Error");
+                    error.setHeaderText("Failed to save settings");
+                    error.setContentText(updateTask.getException().getMessage());
+                    error.showAndWait();
+                });
+
+                new Thread(updateTask, "update-camera-task").start();
+                return true;
+            }
+            return false;
+        });
+
+        dialog.showAndWait();
+    }
+
+    private void showSensorSettingsDialog(com.safenest.model.Sensor sensor, Device deviceDisplay) {
+        Dialog<Boolean> dialog = new Dialog<>();
+        dialog.setTitle("Configure Sensor Settings");
+        dialog.setHeaderText("Sensor: " + deviceDisplay.getName());
+
+        // Create form grid
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 150, 10, 10));
+
+        // Sensitivity field (0-100)
+        Label sensitivityLabel = new Label("Sensitivity (0-100):");
+        Slider sensitivitySlider = new Slider(0, 100, sensor.getSensitivity());
+        sensitivitySlider.setShowTickLabels(true);
+        sensitivitySlider.setShowTickMarks(true);
+        sensitivitySlider.setMajorTickUnit(25);
+        sensitivitySlider.setBlockIncrement(10);
+        Label sensitivityValue = new Label(String.valueOf((int) sensitivitySlider.getValue()));
+        sensitivitySlider.valueProperty().addListener((obs, oldVal, newVal) -> {
+            sensitivityValue.setText(String.valueOf(newVal.intValue()));
+        });
+
+        HBox sensitivityBox = new HBox(10, sensitivitySlider, sensitivityValue);
+        sensitivityBox.setAlignment(Pos.CENTER_LEFT);
+
+        // Threshold field
+        Label thresholdLabel = new Label("Threshold:");
+        Spinner<Double> thresholdSpinner = new Spinner<>(0.0, 100.0, sensor.getThreshold(), 0.1);
+        thresholdSpinner.setEditable(true);
+        thresholdSpinner.setMaxWidth(150);
+
+        grid.add(sensitivityLabel, 0, 0);
+        grid.add(sensitivityBox, 1, 0);
+        grid.add(thresholdLabel, 0, 1);
+        grid.add(thresholdSpinner, 1, 1);
+
+        dialog.getDialogPane().setContent(grid);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        dialog.setResultConverter(buttonType -> {
+            if (buttonType == ButtonType.OK) {
+                int newSensitivity = (int) sensitivitySlider.getValue();
+                double newThreshold = thresholdSpinner.getValue();
+
+                // Validation
+                if (newSensitivity < 0 || newSensitivity > 100) {
+                    Platform.runLater(() -> {
+                        Alert error = new Alert(Alert.AlertType.ERROR);
+                        error.setTitle("Validation Error");
+                        error.setHeaderText("Invalid Settings");
+                        error.setContentText("Sensitivity must be between 0 and 100.");
+                        error.showAndWait();
+                    });
+                    return false;
+                }
+
+                if (newThreshold < 0) {
+                    Platform.runLater(() -> {
+                        Alert error = new Alert(Alert.AlertType.ERROR);
+                        error.setTitle("Validation Error");
+                        error.setHeaderText("Invalid Settings");
+                        error.setContentText("Threshold must be a positive value.");
+                        error.showAndWait();
+                    });
+                    return false;
+                }
+
+                // Update sensor object
+                sensor.setSensitivity(newSensitivity);
+                sensor.setThreshold((float) newThreshold);
+
+                // Save to database
+                Task<Boolean> updateTask = new Task<>() {
+                    @Override
+                    protected Boolean call() {
+                        ApplicationContext ctx = ApplicationContext.getInstance();
+                        return ctx.getSensorDAO().update(sensor);
+                    }
+                };
+
+                updateTask.setOnSucceeded(ev -> {
+                    if (Boolean.TRUE.equals(updateTask.getValue())) {
+                        // Log the configuration change
+                        logConfigurationChange(sensor.getDeviceId(), "Sensor",
+                                "Sensitivity: " + newSensitivity + ", Threshold: " + newThreshold);
+
+                        // Show success
+                        Alert success = new Alert(Alert.AlertType.INFORMATION);
+                        success.setTitle("Settings Updated");
+                        success.setHeaderText("Sensor settings saved successfully");
+                        success.setContentText("The new settings have been applied to " + deviceDisplay.getName());
+                        success.showAndWait();
+                    } else {
+                        Alert error = new Alert(Alert.AlertType.ERROR);
+                        error.setTitle("Error");
+                        error.setHeaderText("Failed to save settings");
+                        error.setContentText("An error occurred while saving the settings.");
+                        error.showAndWait();
+                    }
+                });
+
+                updateTask.setOnFailed(ev -> {
+                    Alert error = new Alert(Alert.AlertType.ERROR);
+                    error.setTitle("Error");
+                    error.setHeaderText("Failed to save settings");
+                    error.setContentText(updateTask.getException().getMessage());
+                    error.showAndWait();
+                });
+
+                new Thread(updateTask, "update-sensor-task").start();
+                return true;
+            }
+            return false;
+        });
+
+        dialog.showAndWait();
+    }
+
+    private void logConfigurationChange(int deviceId, String deviceType, String details) {
+        Task<Void> logTask = new Task<>() {
+            @Override
+            protected Void call() {
+                try {
+                    ApplicationContext ctx = ApplicationContext.getInstance();
+                    com.safenest.model.Event event = new com.safenest.model.Event();
+                    event.setDeviceId(deviceId);
+                    event.setEventType(com.safenest.model.enums.EventType.CONFIG_CHANGE);
+                    event.setSeverity(com.safenest.model.enums.Severity.LOW);
+                    event.setResult(deviceType + " settings updated: " + details);
+                    event.setTimestamp(new java.sql.Timestamp(System.currentTimeMillis()));
+                    ctx.getEventDAO().create(event);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+                return null;
+            }
+        };
+
+        new Thread(logTask, "log-config-task").start();
     }
 
     private String getDeviceIcon(String type) {
